@@ -1,0 +1,40 @@
+
+  "project_info":{
+    "project_number": "1097145110656",
+    "firebase_url": "https://my-application-a47c1.firebaseio.com",
+    "project_id": "my-application-a47c1",
+    "storage_bucket": "my-application-a47c1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097145110656:android:6249062f1663aedda7d665",
+        "android_client_info": {
+          "package_name": "com.saveetha.eng"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1097145110656-bcggchv3jdov99ap88acoc4pqnbjm8fl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkYKV8GJab-wG0310qiwX5YtZgWxpB6Ho"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1097145110656-bcggchv3jdov99ap88acoc4pqnbjm8fl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
