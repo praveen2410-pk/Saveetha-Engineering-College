@@ -15,7 +15,7 @@ android {
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-
+//test
     buildTypes {
         release {
             minifyEnabled false
