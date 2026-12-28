@@ -1,28 +1,65 @@
-<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:background="#fff"
     android:gravity="center"
-   android:theme="@style/Fullscreen"
-    tools:context=".dash"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_width="match_parent">
+    tools:context=".dash">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="80dp" android:background="@color/gradient_end_color"
+        app:contentInsetStart="0dp"
+        app:contentInsetEnd="16dp"
+        android:paddingTop="@dimen/status_bar_height"
+        >
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:src="@drawable/logosec"
+            android:contentDescription="Logo"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Saveetha Engineering College"
+            android:textColor="#FFFFFF"
+            android:textSize="20dp"
+            android:ellipsize="end"
+            android:maxLines="1" />
+    </LinearLayout>
+
+
+    </androidx.appcompat.widget.Toolbar>
 
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="100dp"
-        android:layout_marginBottom="50dp"
-        android:background="#fff"
-        android:orientation="vertical"
-        tools:ignore="UselessParent">
+        android:layout_below="@id/toolbar"
+    android:layout_marginTop="25dp"
+    android:layout_marginBottom="50dp"
+    android:background="#fff"
+    android:orientation="vertical"
+    tools:ignore="UselessParent">
+
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             tools:ignore="UselessParent">
+
             <GridLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -58,7 +95,7 @@
                             android:layout_height="68dp"
                             android:layout_column="0"
                             android:layout_marginTop="12dp"
-                            android:src="@drawable/sss"
+                            android:src="@drawable/saveethalogo"
                             tools:ignore="ContentDescription,ObsoleteLayoutParam" />
 
                         <TextView
@@ -77,12 +114,14 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -90,6 +129,7 @@
                         android:gravity="center"
                         android:orientation="vertical"
                         tools:ignore="UseCompoundDrawables">
+
                         <ImageView
                             android:id="@+id/img2"
                             android:layout_width="116dp"
@@ -113,123 +153,15 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#fff"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        tools:ignore="UseCompoundDrawables">
 
-                        <ImageView
-                            android:id="@+id/img3"
-                            android:layout_width="118dp"
-                            android:layout_height="76dp"
-                            android:layout_marginTop="12dp"
-                            android:src="@drawable/portal"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:layout_width="142dp"
-                            android:layout_height="43dp"
-                            android:layout_marginTop="20dp"
-                            android:gravity="center_horizontal"
-                            android:text="Student portal"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textStyle="bold"
-                            tools:ignore="HardcodedText" />
-
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-                <androidx.cardview.widget.CardView
-                    android:layout_width="169dp"
-                    android:layout_height="139dp"
-                    android:layout_margin="10dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="5dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#fff"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        tools:ignore="UseCompoundDrawables">
-
-                        <ImageView
-                            android:id="@+id/img4"
-                            android:layout_width="118dp"
-                            android:layout_height="78dp"
-                            android:layout_marginTop="12dp"
-                            android:src="@drawable/id"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:layout_width="142dp"
-                            android:layout_height="43dp"
-                            android:layout_marginTop="20dp"
-                            android:gravity="center_horizontal"
-                            android:text="Saveetha Epay"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textStyle="bold"
-                            tools:ignore="HardcodedText" />
-
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-                <androidx.cardview.widget.CardView
-                    android:layout_width="169dp"
-                    android:layout_height="139dp"
-                    android:layout_margin="10dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="5dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#fff"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        tools:ignore="UseCompoundDrawables">
-
-                        <ImageView
-                            android:id="@+id/img5"
-                            android:layout_width="106dp"
-                            android:layout_height="67dp"
-                            android:layout_marginTop="12dp"
-                            android:src="@drawable/hostel"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:layout_width="142dp"
-                            android:layout_height="43dp"
-                            android:layout_marginTop="20dp"
-                            android:gravity="center_horizontal"
-                            android:text="Hostel portal"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textStyle="bold"
-                            tools:ignore="HardcodedText" />
-
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-                <androidx.cardview.widget.CardView
-                    android:layout_width="169dp"
-                    android:layout_height="139dp"
-                    android:layout_margin="10dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="5dp">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -243,7 +175,7 @@
                             android:layout_width="104dp"
                             android:layout_height="75dp"
                             android:layout_marginTop="12dp"
-                            android:src="@drawable/anna"
+                            android:src="@drawable/slotbook"
                             tools:ignore="ContentDescription" />
 
                         <TextView
@@ -251,7 +183,7 @@
                             android:layout_height="43dp"
                             android:layout_marginTop="20dp"
                             android:gravity="center_horizontal"
-                            android:text="Anna university"
+                            android:text="Exam Slot Booking "
                             android:textAlignment="center"
                             android:textAllCaps="false"
                             android:textStyle="bold"
@@ -261,12 +193,14 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -276,11 +210,11 @@
                         tools:ignore="UseCompoundDrawables">
 
                         <ImageView
-                            android:id="@+id/img7"
-                            android:layout_width="112dp"
-                            android:layout_height="67dp"
+                            android:id="@+id/img9"
+                            android:layout_width="114dp"
+                            android:layout_height="74dp"
                             android:layout_marginTop="12dp"
-                            android:src="@drawable/bus"
+                            android:src="@drawable/camu"
                             tools:ignore="ContentDescription" />
 
                         <TextView
@@ -288,7 +222,7 @@
                             android:layout_height="43dp"
                             android:layout_marginTop="20dp"
                             android:gravity="center_horizontal"
-                            android:text="Bus route"
+                            android:text="Camu "
                             android:textAlignment="center"
                             android:textAllCaps="false"
                             android:textStyle="bold"
@@ -298,12 +232,54 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#fff"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <ImageView
+                            android:id="@+id/img4"
+                            android:layout_width="118dp"
+                            android:layout_height="78dp"
+                            android:layout_marginTop="12dp"
+                            android:src="@drawable/secfood"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:layout_width="142dp"
+                            android:layout_height="43dp"
+                            android:layout_marginTop="20dp"
+                            android:gravity="center_horizontal"
+                            android:text="SIMATS Foods"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:textStyle="bold"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="169dp"
+                    android:layout_height="139dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -335,12 +311,16 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
+
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -350,11 +330,11 @@
                         tools:ignore="UseCompoundDrawables">
 
                         <ImageView
-                            android:id="@+id/img9"
-                            android:layout_width="98dp"
-                            android:layout_height="72dp"
+                            android:id="@+id/img3"
+                            android:layout_width="118dp"
+                            android:layout_height="76dp"
                             android:layout_marginTop="12dp"
-                            android:src="@drawable/camu"
+                            android:src="@drawable/portal"
                             tools:ignore="ContentDescription" />
 
                         <TextView
@@ -362,7 +342,125 @@
                             android:layout_height="43dp"
                             android:layout_marginTop="20dp"
                             android:gravity="center_horizontal"
-                            android:text="Camu "
+                            android:text="CGPA Calculator"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:textStyle="bold"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="169dp"
+                    android:layout_height="139dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#fff"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <ImageView
+                            android:id="@+id/img13"
+                            android:layout_width="205dp"
+                            android:layout_height="105dp"
+                            android:layout_marginTop="10dp"
+                            android:src="@drawable/notes"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:layout_width="142dp"
+                            android:layout_height="43dp"
+                            android:layout_marginTop="1dp"
+                            android:gravity="center_horizontal"
+                            android:text="Notes"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:textStyle="bold"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="169dp"
+                    android:layout_height="139dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#fff"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <ImageView
+                            android:id="@+id/img14"
+                            android:layout_width="118dp"
+                            android:layout_height="80dp"
+                            android:layout_marginTop="15dp"
+                            android:src="@drawable/coding"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:layout_width="142dp"
+                            android:layout_height="43dp"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_horizontal"
+                            android:text="Coding Profiles"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:textStyle="bold"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="169dp"
+                    android:layout_height="139dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#fff"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <ImageView
+                            android:id="@+id/img5"
+                            android:layout_width="106dp"
+                            android:layout_height="67dp"
+                            android:layout_marginTop="12dp"
+                            android:src="@drawable/hostel"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:layout_width="142dp"
+                            android:layout_height="43dp"
+                            android:layout_marginTop="20dp"
+                            android:gravity="center_horizontal"
+                            android:text="Hostel portal"
                             android:textAlignment="center"
                             android:textAllCaps="false"
                             android:textStyle="bold"
@@ -379,6 +477,47 @@
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#fff"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="UseCompoundDrawables">
+
+
+                        <ImageView
+                            android:id="@+id/img7"
+                            android:layout_width="112dp"
+                            android:layout_height="67dp"
+                            android:layout_marginTop="12dp"
+                            android:src="@drawable/bus"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:layout_width="142dp"
+                            android:layout_height="43dp"
+                            android:layout_marginTop="20dp"
+                            android:gravity="center_horizontal"
+                            android:text="Bus route"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:textStyle="bold"
+                            tools:ignore="HardcodedText" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="169dp"
+                    android:layout_height="139dp"
+                    android:layout_margin="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -410,12 +549,14 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -447,12 +588,14 @@
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="169dp"
                     android:layout_height="139dp"
                     android:layout_margin="10dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="5dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -487,25 +630,14 @@
             </GridLayout>
         </ScrollView>
     </LinearLayout>
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        app:adSize="BANNER"
-        app:adUnitId="ca-app-pub-2211375874398084/3707109869"
-        tools:ignore="MissingConstraints">
 
-    </com.google.android.gms.ads.AdView>
-
+<!--
     <ImageView
         android:id="@+id/image"
         android:layout_width="match_parent"
         android:layout_height="94dp"
-
         app:srcCompat="@drawable/head"
         tools:ignore="ContentDescription" />
 
-
+-->
 </RelativeLayout>

@@ -1,37 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:background="#fff"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:orientation="horizontal">
+    tools:context=".MainActivity">
+
+    <!-- ImageView for College Logo -->
 
 
     <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="419dp"
-        android:layout_height="304dp"
-        android:layout_marginTop="215dp"
-        android:layout_marginBottom="145dp"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
+        android:id="@+id/imageview"
+        android:layout_width="380dp"
+        android:layout_height="497dp"
+        android:layout_marginTop="24dp"
+        android:contentDescription="College Logo"
+        android:scaleType="centerInside"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.41"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/saveetha"
-        tools:ignore="MissingConstraints" />
+        app:srcCompat="@drawable/saveethalogo" />
+
+    <ImageView
+        android:id="@+id/developerLogo"
+        android:layout_width="220dp"
+        android:layout_height="126dp"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Developer Logo"
+        android:scaleType="centerInside"
+        app:layout_constraintBottom_toTopOf="@+id/textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/p2p" />
+
+    <TextView
+        android:id="@+id/from_p2p"
+        android:layout_width="110dp"
+        android:layout_height="21dp"
+        android:layout_marginEnd="156dp"
+        android:autoSizeMaxTextSize="1000dp"
+        android:gravity="center"
+        android:text="from"
+
+        android:textColor="@android:color/holo_blue_dark"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@+id/developerLogo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageview"
+        app:layout_constraintVertical_bias="1.0" />
 
     <TextView
         android:id="@+id/textView"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="51dp"
+        android:layout_marginBottom="16dp"
         android:gravity="center"
-        android:text="@string/app_version"
+        android:text="Version 2.0"
+        android:textColor="@android:color/darker_gray"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="HardcodedText,MissingConstraints" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

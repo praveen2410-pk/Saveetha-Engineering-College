@@ -1,0 +1,104 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".manualcalculation"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Lottie Animation View at the Top -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_url="https://lottie.host/0b542be4-6392-45bb-88cb-acd907840d52/hpJ9CiySYv.json" />
+
+        <!-- Dynamic Subject Container -->
+        <LinearLayout
+            android:id="@+id/subjectContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- Add More Subjects Button -->
+        <Button
+            android:id="@+id/addSubjectButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add More Subjects"
+            android:drawableLeft="@android:drawable/ic_input_add"
+            android:layout_marginTop="16dp"
+            android:gravity="center"/>
+
+        <!-- Horizontal Layout for GPA and CGPA Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+
+            <Button
+                android:id="@+id/calculateGpaButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@android:color/black"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:text="Calculate GPA"/>
+
+            <!-- Calculate CGPA Button -->
+            <Button
+                android:id="@+id/calculateCgpaButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@android:color/black"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:text="Calculate CGPA"/>
+        </LinearLayout>
+
+        <!-- Results Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="24dp">
+
+            <!-- Total Credits Display -->
+            <TextView
+                android:id="@+id/totalCreditsTextView"
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/intro_title_color"
+                android:text="Total Credits: "
+
+                android:textSize="16sp" />
+
+
+            <TextView
+                android:id="@+id/resultTextView"
+                android:layout_width="157dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/intro_title_color"
+                android:text="CGPA: "
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</ScrollView>
