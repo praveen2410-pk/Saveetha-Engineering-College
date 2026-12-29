@@ -1,56 +1,44 @@
 # Saveetha Engineering College
 
-[![Google Play](https://img.shields.io/badge/Google%20Play-Download%20App-green?logo=google-play)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
-[![Min SDK](https://img.shields.io/badge/Min%20SDK-24-blue)](https://developer.android.com/about/versions/nougat)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/pulls)
+[![Google Play](https://img.shields.io/badge/Google%20Play-Download%20App-34A853?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
+[![Latest Release](https://img.shields.io/github/v/release/praveen2410-pk/Saveetha-Engineering-College?label=Latest%20Version&color=blue)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases/latest)
+[![APK Downloads](https://img.shields.io/github/downloads/praveen2410-pk/Saveetha-Engineering-College/total?label=APK%20Downloads&color=brightgreen)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases)
+[![Config Check](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml/badge.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml)
 
-Play Store: https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en
+**Play Store:** https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en
+
+### Live Project Dashboard
+
+| Info | Status |
+| --- | --- |
+| **Latest Version** | [![Latest Release](https://img.shields.io/github/v/release/praveen2410-pk/Saveetha-Engineering-College?label=version&color=blue)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases/latest) |
+| **GitHub APK Downloads** | [![Downloads](https://img.shields.io/github/downloads/praveen2410-pk/Saveetha-Engineering-College/total?label=downloads&color=brightgreen)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases) |
+| **Config Validation** | [![Validate app-config.json](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml/badge.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml) |
+| **Stars & Community** | [![Stars](https://img.shields.io/github/stars/praveen2410-pk/Saveetha-Engineering-College?style=social)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/stargazers) [![Issues](https://img.shields.io/github/issues/praveen2410-pk/Saveetha-Engineering-College?label=open%20issues)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues) [![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/pulls) |
+| **Platform** | ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white) ![Min SDK](https://img.shields.io/badge/Min%20SDK-24-blue) ![Java](https://img.shields.io/badge/Java-17-orange) |
+
+---
 
 ## About
 
 I built and published this app on the Google Play Store about 2 years ago before graduating from college.
 
-Now that I have passed out, I am pausing solo updates on this repo and opening it up to everyone. Instead of leaving the app unmaintained, I want to build a good community around it where students, alumni, or anyone interested can help keep it updated and add useful features.
+Now that I have passed out, I am opening this repo to everyone. Students, alumni, or anyone interested can help keep the links updated and add useful features.
 
-Anyone can make changes and open a pull request to `master`. I will review the changes, merge them into `master`, and publish the updated app to the Play Store.
+---
 
-## Easy Card & URL Updates (`app-config.json`)
+## Update URLs or Add a Card (No Coding Needed)
 
-All dashboard cards, names, icons, contact details, default WebView options, and portal URLs (including nested sub-menus like **LMS / Moodle** and **Exam Slot Booking**) are configured in a single file at the root of this repo:
+All college links and dashboard cards live in one file: **[`app-config.json`](app-config.json)**.
 
-**[app-config.json](app-config.json)** *(validated with [app-config.schema.json](app-config.schema.json) for editor autocomplete and checks)*
+1. Click **[`app-config.json`](app-config.json)** and edit it right on GitHub.
+2. Update a link or add a card (see the simple example below).
+3. Open a **Pull Request** to `master`.
+4. Once merged, the app picks up the change **automatically** — no new APK release needed!
 
-You **do not need to edit any Java or XML code** to update URLs, rename cards, reorder cards, hide a card, or add a new link:
+*(Leave `app-config.schema.json` alone — GitHub uses it to check your edit for typos.)*
 
-- **Live updates without an APK rebuild:** Once merged into `master`, the app automatically fetches the latest `app-config.json` from GitHub in the background (with a **6-hour cooldown** and **`ETag` / `304 Not Modified`** checks so unchanged files download 0 bytes).
-- **Safe offline fallback:** Gradle still bundles `app-config.json` into the APK's `assets/` folder for first launch and offline use. The app also keeps the last validated remote copy in internal storage.
-- **Automatic PR validation:** [`.github/workflows/validate-app-config.yml`](.github/workflows/validate-app-config.yml) validates JSON syntax, schema conformance, unique card IDs, and `http://`/`https://` URLs on every pull request and push to `master`. Keep JSON changes backward-compatible, and only increment `schema_version` for breaking structure changes so older app installs ignore incompatible configs safely.
-
-*(Note: Adding brand-new drawable icons under `res/drawable/` still requires an app release; existing icons update live and missing icons fall back to `saveethalogo`.)*
-
-### Structure Overview
-
-- **`app`**: App title (`name`), `about_url`, and `help_email`.
-- **`defaults.webview`**: Shared defaults for every WebView card (`swipe_refresh`, `enable_cookies`, `enable_zoom`, `no_cache`, `check_network`, `mixed_content`, `allow_http`).
-- **`cards`**: Array of dashboard cards. Each card can override WebView settings inside its own `"webview": { ... }` object.
-
-### Card Types
-
-Every card in `"cards"` (and inside any submenu's `"items"`) uses the same structure:
-
-| `type` | What it does | Key fields |
-| --- | --- | --- |
-| `"webview"` | Opens a URL inside the app | `"url"`, optional `"webview": { ... }` overrides |
-| `"submenu"` | Opens a grid of nested cards | `"items": [...]` (optional `"header_icon"`, `"lottie_url"`) |
-| `"activity"` | Opens a built-in screen | `"target"`: `"cgpa_calculator"`, `"notes"`, or `"coding_profiles"` |
-| `"dial"` | Opens the phone dialer | `"phone"` |
-| `"external_url"` | Opens a URL in the browser | `"url"` |
-| `"coming_soon"` | Shows a placeholder message | `"message"` |
-
-Set `"enabled": false` on any card to hide it without deleting it.
-
-### Example: Add a New WebView Card
+### Simple Example: Add a Card
 
 ```json
 {
@@ -59,131 +47,48 @@ Set `"enabled": false` on any card to hide it without deleting it.
   "icon": "saveethalogo",
   "type": "webview",
   "url": "https://saveetha.ac.in/",
-  "webview": {
-    "enable_zoom": true,
-    "swipe_refresh": true
-  },
   "enabled": true
 }
 ```
 
-### Example: Submenu with Nested URLs
+- Set `"enabled": false` to hide a card without deleting it.
+- Common `type` values: `"webview"` (opens inside app), `"external_url"` (opens in browser), `"dial"` (phone number), `"submenu"` (group of cards), `"coming_soon"`.
+- New cards can reuse any existing icon name from `app/src/main/res/drawable/` (falls back to `saveethalogo` if missing).
 
-```json
-{
-  "id": "lms_moodle",
-  "name": "LMS / Moodle",
-  "icon": "moodle",
-  "type": "submenu",
-  "header_icon": "moodle1",
-  "items": [
-    {
-      "id": "ai_2",
-      "name": "AI 2",
-      "icon": "ai2",
-      "type": "webview",
-      "url": "https://lms2.ai.saveetha.in/",
-      "webview": {
-        "enable_zoom": true,
-        "no_cache": true
-      },
-      "enabled": true
-    }
-  ]
-}
-```
+---
 
-The `"icon"` value should match a drawable filename (without extension) in `app/src/main/res/drawable/` or `app/src/main/res/drawable-v24/`. If omitted or missing, the app falls back to `saveethalogo`.
+## Change App Code (Submit a PR)
 
-## How to Contribute
+Want to fix a bug or build a new feature?
 
-1. Fork this repository.
-2. Create a new branch from `master`:
-   ```bash
-   git checkout -b my-feature
-   ```
-3. Make your changes (for URL or card updates, edit `app-config.json`) and test the app in Android Studio or on a device.
-4. Push your branch and open a Pull Request against `master`.
-5. Once I review and merge your PR, the update will go out in the next Play Store release.
+1. Fork this repo and make a branch from `master`.
+2. Make your changes and test in Android Studio (or `./gradlew assembleDebug`).
+3. Open a **Pull Request** against `master`.
+4. Once reviewed and merged, GitHub automatically builds a new signed APK and AAB under **[Releases](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases)**.
+
+Please don't commit `local.properties`, `.jks`/`.keystore` files, or passwords.
+
+---
 
 ## What's in the App
 
-- **College Portals:** Configured via `app-config.json` (Saveetha Home, department Moodle/LMS sites, MyCamu, Events, Hostel, Food portal, Exam/Viva slot booking, Placements, Bus/Transport, and the SEC YouTube channel).
-- **GPA & CGPA Calculator:** Calculate semester GPA and overall CGPA (`manualcalculation.java`).
-- **Notes:** Save, view, edit, and delete personal notes locally using SQLite (`webviewnotes.java`).
-- **Coding Profiles:** Track GitHub and LeetCode profiles (`Coding.java`), with GeeksforGeeks and Coding Ninjas still to be finished.
-- **Contact & Help:** Phone shortcut and support email configured in `app-config.json`.
+- **College Portals** — Saveetha Home, LMS / Moodle, MyCamu, Events, Exam Slot Booking, Placements, SIMATS Foods, YouTube, and Phone (all managed via `app-config.json`).
+- **CGPA / GPA Calculator** — quick semester GPA and overall CGPA tool.
+- **Notes** — save, edit, and delete notes offline on your phone.
+- **Coding Profiles** — look up GitHub and LeetCode profiles.
 
-## Tech Stack
+---
 
-- **Language:** Java (17)
-- **Android SDK:** Min SDK 24, Compile & Target SDK 37
-- **Build:** Gradle 9.7.1, Android Gradle Plugin 9.5.3
-- **Libraries:** AndroidX (AppCompat, ConstraintLayout, CardView, Material, Activity, SwipeRefreshLayout), Volley, Glide, Lottie
+<details>
+<summary><b>Maintainer Notes (Releases & Play Store)</b></summary>
 
-## Running Locally
+- **Automatic GitHub Releases:** Every code merge to `master` runs unit tests, builds signed `.apk` + `.aab` files, and publishes them to Releases (config/README-only commits are skipped).
+- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before a new version. Same `versionName` replaces the existing release APK/AAB instead of creating duplicates.
+- **Play Store deploy:** Run **Actions → Deploy to Google Play → Run workflow** to push the latest `.aab` to `internal`, `alpha`, `beta`, or `production`.
+- **Required GitHub Secrets:** `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, and `PLAY_STORE_SERVICE_ACCOUNT_JSON`.
 
-1. Clone your fork:
-   ```bash
-   git clone https://github.com/<your-username>/Saveetha-Engineering-College.git
-   ```
-2. Open the folder in **Android Studio** and let Gradle sync.
-3. Run the `app` module on an emulator or Android phone (or build with `./gradlew assembleDebug`).
+</details>
 
-Please avoid committing personal `local.properties`, keystore files, or private keys in pull requests.
+## Contact
 
-## Automated Release APKs (GitHub Actions)
-
-Every code change merged into `master` automatically runs unit tests, builds a signed release APK, verifies its signature, and publishes it to [GitHub Releases](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases) via [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml).
-
-- **Skips config-only commits:** Changes limited to `app-config.json`, `app-config.schema.json`, `README.md`, `.github/workflows/validate-app-config.yml`, or `app/release/**` do **not** trigger an APK rebuild because URLs/cards update live in the app.
-- **Manual run anytime:** You can also trigger a build from **Actions → Build & Release Signed APK → Run workflow**.
-- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before cutting a new release. If the `v<versionName>` release already exists (same commit or a new commit with the same `versionName`), the workflow updates that tag and **replaces the existing APK** instead of creating a duplicate release.
-
-### One-Time Signing Secrets Setup
-
-Add these 4 repository secrets under **Settings → Secrets and variables → Actions**:
-
-| Secret Name | Value |
-| --- | --- |
-| `KEYSTORE_BASE64` | Base64-encoded `.jks` / `.keystore` file |
-| `KEYSTORE_PASSWORD` | Store password |
-| `KEY_ALIAS` | Key alias |
-| `KEY_PASSWORD` | Key password |
-
-Encode your keystore locally without committing it:
-
-```bash
-# Linux
-base64 -w 0 my-release-key.jks
-
-# macOS
-base64 -i my-release-key.jks | tr -d '\n'
-```
-
-```powershell
-# Windows (PowerShell)
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("my-release-key.jks"))
-```
-
-Never commit `.jks`, `.keystore`, or `keystore.properties` files (they are ignored in `.gitignore`).
-
-### Deploying to Google Play (Manual)
-
-Each GitHub Release now includes **both** the signed `.apk` (direct install) and the signed `.aab` (Google Play App Bundle).
-
-To publish a release to Google Play:
-
-1. Bump `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) and merge to `master` so a fresh `.aab` is attached to the latest GitHub Release.
-2. Go to **Actions → Deploy to Google Play → Run workflow** ([`.github/workflows/deploy-playstore.yml`](.github/workflows/deploy-playstore.yml)).
-3. Choose:
-   - **`release_tag`**: `latest` (default) or a specific tag like `v11.0.2`
-   - **`track`**: `internal`, `alpha`, `beta`, or `production`
-   - **`status`**: `completed` or `draft`
-4. Click **Run workflow** — it downloads the `.aab` from that GitHub Release and uploads it to Google Play using the `PLAY_STORE_SERVICE_ACCOUNT_JSON` repository secret.
-
-## Community & Contact
-
-If you find a bug, have an idea, or need help getting started, open an [Issue](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues).
-
-Email: `p2psystemsofficial@gmail.com`
+Found a bug or have an idea? Open an [Issue](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues) or email `p2psystemsofficial@gmail.com`.
