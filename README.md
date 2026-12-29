@@ -168,6 +168,20 @@ base64 -i my-release-key.jks | tr -d '\n'
 
 Never commit `.jks`, `.keystore`, or `keystore.properties` files (they are ignored in `.gitignore`).
 
+### Deploying to Google Play (Manual)
+
+Each GitHub Release now includes **both** the signed `.apk` (direct install) and the signed `.aab` (Google Play App Bundle).
+
+To publish a release to Google Play:
+
+1. Bump `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) and merge to `master` so a fresh `.aab` is attached to the latest GitHub Release.
+2. Go to **Actions → Deploy to Google Play → Run workflow** ([`.github/workflows/deploy-playstore.yml`](.github/workflows/deploy-playstore.yml)).
+3. Choose:
+   - **`release_tag`**: `latest` (default) or a specific tag like `v11.0.2`
+   - **`track`**: `internal`, `alpha`, `beta`, or `production`
+   - **`status`**: `completed` or `draft`
+4. Click **Run workflow** — it downloads the `.aab` from that GitHub Release and uploads it to Google Play using the `PLAY_STORE_SERVICE_ACCOUNT_JSON` repository secret.
+
 ## Community & Contact
 
 If you find a bug, have an idea, or need help getting started, open an [Issue](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues).

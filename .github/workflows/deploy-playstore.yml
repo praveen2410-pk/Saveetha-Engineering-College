@@ -1,0 +1,91 @@
+name: Deploy to Google Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to deploy (use 'latest' for the newest release)"
+        required: true
+        default: "latest"
+        type: string
+      track:
+        description: "Google Play track"
+        required: true
+        default: "internal"
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      status:
+        description: "Release status in Google Play"
+        required: true
+        default: "completed"
+        type: choice
+        options:
+          - completed
+          - draft
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-google-play
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Google Play secret is configured
+        env:
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Missing PLAY_STORE_SERVICE_ACCOUNT_JSON secret. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Download AAB from GitHub Release
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REQUESTED_TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p dist
+
+          if [ "$REQUESTED_TAG" = "latest" ] || [ -z "$REQUESTED_TAG" ]; then
+            TAG="$(gh release view -R "$REPO" --json tagName --jq '.tagName')"
+          else
+            TAG="$REQUESTED_TAG"
+          fi
+
+          if [ -z "$TAG" ]; then
+            echo "::error::Could not determine GitHub Release tag to deploy."
+            exit 1
+          fi
+
+          echo "Downloading .aab asset from release: ${TAG}"
+          gh release download "$TAG" -R "$REPO" --pattern '*.aab' --dir dist
+
+          AAB_FILE="$(find dist -maxdepth 1 -name '*.aab' | head -n 1)"
+          if [ -z "$AAB_FILE" ] || [ ! -s "$AAB_FILE" ]; then
+            echo "::error::No .aab file found on release '${TAG}'. Run 'Build & Release Signed APK' first so an .aab is attached."
+            ls -la dist || true
+            exit 1
+          fi
+
+          echo "Found AAB: ${AAB_FILE}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "aab_file=${AAB_FILE}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload AAB to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+          packageName: com.saveetha.p2p
+          releaseFiles: ${{ steps.download.outputs.aab_file }}
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}

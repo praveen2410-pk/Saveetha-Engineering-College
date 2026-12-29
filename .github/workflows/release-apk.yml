@@ -107,6 +107,7 @@ jobs:
           release_tag = f"v{version_name}"
           release_name = f"Saveetha Engineering College {release_tag} (code {version_code})"
           apk_name = f"Saveetha-v{version_name}-{version_code}.apk"
+          aab_name = f"Saveetha-v{version_name}-{version_code}.aab"
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"version_name={version_name}\n")
@@ -115,21 +116,30 @@ jobs:
               out.write(f"tag={release_tag}\n")
               out.write(f"name={release_name}\n")
               out.write(f"apk_name={apk_name}\n")
+              out.write(f"aab_name={aab_name}\n")
           EOF
 
-      - name: Build signed release APK
+      - name: Build signed release APK and AAB
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: bash ./gradlew assembleRelease --no-daemon
+        run: bash ./gradlew assembleRelease bundleRelease --no-daemon
 
-      - name: Verify APK signature and stage release artifact
+      - name: Verify APK signature and stage release artifacts
         run: |
           APK_SRC="app/build/outputs/apk/release/app-release.apk"
+          AAB_SRC="app/build/outputs/bundle/release/app-release.aab"
+
           if [ ! -f "$APK_SRC" ]; then
             echo "::error::Signed APK not found at $APK_SRC"
             ls -la app/build/outputs/apk/release/ || true
+            exit 1
+          fi
+
+          if [ ! -f "$AAB_SRC" ]; then
+            echo "::error::Signed AAB not found at $AAB_SRC"
+            ls -la app/build/outputs/bundle/release/ || true
             exit 1
           fi
 
@@ -146,21 +156,22 @@ jobs:
 
           mkdir -p dist
           cp "$APK_SRC" "dist/${{ steps.meta.outputs.apk_name }}"
+          cp "$AAB_SRC" "dist/${{ steps.meta.outputs.aab_name }}"
 
       - name: Prepare existing release tag for replacement (if same version exists)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          # Keep the tag pointing to the exact commit that built the latest APK
+          # Keep the tag pointing to the exact commit that built the latest APK/AAB
           git tag -f "$TAG" "$GITHUB_SHA"
           git push -f origin "refs/tags/${TAG}"
 
-          # Remove any previously attached APK assets on the same version release
+          # Remove any previously attached APK/AAB assets on the same version release
           # (handles both same versionCode replacement and versionCode bumps under the same versionName)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Existing release ${TAG} found — replacing its APK asset(s)."
-            gh release view "$TAG" --json assets --jq '.assets[].name | select(endswith(".apk"))' | while IFS= read -r asset; do
+            echo "Existing release ${TAG} found — replacing its APK/AAB asset(s)."
+            gh release view "$TAG" --json assets --jq '.assets[].name | select(endswith(".apk") or endswith(".aab"))' | while IFS= read -r asset; do
               if [ -n "$asset" ]; then
                 echo "Deleting old asset: $asset"
                 gh release delete-asset "$TAG" "$asset" --yes
@@ -174,15 +185,18 @@ jobs:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: ${{ steps.meta.outputs.name }}
           target_commitish: ${{ github.sha }}
-          files: dist/${{ steps.meta.outputs.apk_name }}
+          files: |
+            dist/${{ steps.meta.outputs.apk_name }}
+            dist/${{ steps.meta.outputs.aab_name }}
           generate_release_notes: true
           make_latest: true
           body: |
-            Automated signed release APK built from `master`.
+            Automated signed release APK and Play Store AAB built from `master`.
 
             - **Version:** `${{ steps.meta.outputs.version_name }}` (`versionCode` `${{ steps.meta.outputs.version_code }}`)
             - **Commit:** `${{ steps.meta.outputs.short_sha }}`
-            - **Artifact:** `${{ steps.meta.outputs.apk_name }}`
+            - **APK (direct install):** `${{ steps.meta.outputs.apk_name }}`
+            - **AAB (Google Play):** `${{ steps.meta.outputs.aab_name }}`
 
       - name: Cleanup keystore
         if: always()
