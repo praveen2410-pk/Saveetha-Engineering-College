@@ -1,21 +1,10 @@
 # Saveetha Engineering College
 
-[![Google Play](https://img.shields.io/badge/Google%20Play-Download%20App-34A853?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
-[![Latest Release](https://img.shields.io/github/v/release/praveen2410-pk/Saveetha-Engineering-College?label=Latest%20Version&color=blue)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases/latest)
-[![APK Downloads](https://img.shields.io/github/downloads/praveen2410-pk/Saveetha-Engineering-College/total?label=APK%20Downloads&color=brightgreen)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases)
-[![Config Check](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml/badge.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml)
-
 **Play Store:** https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en
 
-### Live Project Dashboard
-
-| Info | Status |
-| --- | --- |
-| **Latest Version** | [![Latest Release](https://img.shields.io/github/v/release/praveen2410-pk/Saveetha-Engineering-College?label=version&color=blue)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases/latest) |
-| **GitHub APK Downloads** | [![Downloads](https://img.shields.io/github/downloads/praveen2410-pk/Saveetha-Engineering-College/total?label=downloads&color=brightgreen)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases) |
-| **Config Validation** | [![Validate app-config.json](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml/badge.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/actions/workflows/validate-app-config.yml) |
-| **Stars & Community** | [![Stars](https://img.shields.io/github/stars/praveen2410-pk/Saveetha-Engineering-College?style=social)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/stargazers) [![Issues](https://img.shields.io/github/issues/praveen2410-pk/Saveetha-Engineering-College?label=open%20issues)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues) [![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/praveen2410-pk/Saveetha-Engineering-College/pulls) |
-| **Platform** | ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white) ![Min SDK](https://img.shields.io/badge/Min%20SDK-24-blue) ![Java](https://img.shields.io/badge/Java-17-orange) |
+[![Google Play](https://img.shields.io/badge/Google%20Play-Download%20App-34A853?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
+[![Play Store Downloads](https://playbadges.pavi2410.com/badge/downloads?id=com.saveetha.p2p&pretty)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
+[![Play Store Version](https://playbadges.pavi2410.com/badge/version?id=com.saveetha.p2p)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 
 ---
 
