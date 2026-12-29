@@ -132,6 +132,42 @@ The `"icon"` value should match a drawable filename (without extension) in `app/
 
 Please avoid committing personal `local.properties`, keystore files, or private keys in pull requests.
 
+## Automated Release APKs (GitHub Actions)
+
+Every code change merged into `master` automatically runs unit tests, builds a signed release APK, verifies its signature, and publishes it to [GitHub Releases](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases) via [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml).
+
+- **Skips config-only commits:** Changes limited to `app-config.json`, `app-config.schema.json`, `README.md`, `.github/workflows/validate-app-config.yml`, or `app/release/**` do **not** trigger an APK rebuild because URLs/cards update live in the app.
+- **Manual run anytime:** You can also trigger a build from **Actions → Build & Release Signed APK → Run workflow**.
+- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before cutting a new release. If the `v<versionName>` tag already exists, the workflow creates `v<versionName>-<short-sha>` so every code merge still publishes cleanly.
+
+### One-Time Signing Secrets Setup
+
+Add these 4 repository secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret Name | Value |
+| --- | --- |
+| `KEYSTORE_BASE64` | Base64-encoded `.jks` / `.keystore` file |
+| `KEYSTORE_PASSWORD` | Store password |
+| `KEY_ALIAS` | Key alias |
+| `KEY_PASSWORD` | Key password |
+
+Encode your keystore locally without committing it:
+
+```bash
+# Linux
+base64 -w 0 my-release-key.jks
+
+# macOS
+base64 -i my-release-key.jks | tr -d '\n'
+```
+
+```powershell
+# Windows (PowerShell)
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("my-release-key.jks"))
+```
+
+Never commit `.jks`, `.keystore`, or `keystore.properties` files (they are ignored in `.gitignore`).
+
 ## Community & Contact
 
 If you find a bug, have an idea, or need help getting started, open an [Issue](https://github.com/praveen2410-pk/Saveetha-Engineering-College/issues).
