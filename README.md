@@ -138,7 +138,7 @@ Every code change merged into `master` automatically runs unit tests, builds a s
 
 - **Skips config-only commits:** Changes limited to `app-config.json`, `app-config.schema.json`, `README.md`, `.github/workflows/validate-app-config.yml`, or `app/release/**` do **not** trigger an APK rebuild because URLs/cards update live in the app.
 - **Manual run anytime:** You can also trigger a build from **Actions → Build & Release Signed APK → Run workflow**.
-- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before cutting a new release. If the `v<versionName>` tag already exists, the workflow creates `v<versionName>-<short-sha>` so every code merge still publishes cleanly.
+- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before cutting a new release. If the `v<versionName>` release already exists (same commit or a new commit with the same `versionName`), the workflow updates that tag and **replaces the existing APK** instead of creating a duplicate release.
 
 ### One-Time Signing Secrets Setup
 

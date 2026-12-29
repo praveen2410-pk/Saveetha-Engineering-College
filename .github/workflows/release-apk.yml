@@ -104,20 +104,8 @@ jobs:
               ["git", "rev-parse", "--short=7", "HEAD"], text=True
           ).strip()
 
-          base_tag = f"v{version_name}"
-          head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-          tag_check = subprocess.run(
-              ["git", "rev-parse", "-q", "--verify", f"refs/tags/{base_tag}^{{commit}}"],
-              capture_output=True,
-              text=True,
-          )
-          if tag_check.returncode == 0 and tag_check.stdout.strip() != head_sha:
-              release_tag = f"{base_tag}-{short_sha}"
-              release_name = f"Saveetha Engineering College {base_tag} (code {version_code}) - {short_sha}"
-          else:
-              release_tag = base_tag
-              release_name = f"Saveetha Engineering College {base_tag} (code {version_code})"
-
+          release_tag = f"v{version_name}"
+          release_name = f"Saveetha Engineering College {release_tag} (code {version_code})"
           apk_name = f"Saveetha-Engineering-College-v{version_name}-{version_code}.apk"
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -158,6 +146,27 @@ jobs:
 
           mkdir -p dist
           cp "$APK_SRC" "dist/${{ steps.meta.outputs.apk_name }}"
+
+      - name: Prepare existing release tag for replacement (if same version exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          # Keep the tag pointing to the exact commit that built the latest APK
+          git tag -f "$TAG" "$GITHUB_SHA"
+          git push -f origin "refs/tags/${TAG}"
+
+          # Remove any previously attached APK assets on the same version release
+          # (handles both same versionCode replacement and versionCode bumps under the same versionName)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Existing release ${TAG} found — replacing its APK asset(s)."
+            gh release view "$TAG" --json assets --jq '.assets[].name | select(endswith(".apk"))' | while IFS= read -r asset; do
+              if [ -n "$asset" ]; then
+                echo "Deleting old asset: $asset"
+                gh release delete-asset "$TAG" "$asset" --yes
+              fi
+            done
+          fi
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
