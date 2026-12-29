@@ -40,7 +40,7 @@ public final class AppConfigManager {
         thread.setDaemon(true);
         return thread;
     });
-    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+    private static volatile Handler mainHandler;
     private static final AtomicBoolean REFRESH_IN_FLIGHT = new AtomicBoolean(false);
 
     public interface OnConfigUpdatedListener {
@@ -82,12 +82,26 @@ public final class AppConfigManager {
             try {
                 AppConfig updated = fetchAndCache(appContext, prefs);
                 if (updated != null && listener != null) {
-                    MAIN_HANDLER.post(() -> listener.onConfigUpdated(updated));
+                    postToMain(() -> listener.onConfigUpdated(updated));
                 }
             } finally {
                 REFRESH_IN_FLIGHT.set(false);
             }
         });
+    }
+
+    private static void postToMain(Runnable action) {
+        Handler handler = mainHandler;
+        if (handler == null) {
+            synchronized (AppConfigManager.class) {
+                handler = mainHandler;
+                if (handler == null) {
+                    handler = new Handler(Looper.getMainLooper());
+                    mainHandler = handler;
+                }
+            }
+        }
+        handler.post(action);
     }
 
     static boolean shouldFetch(long nowMs, long lastCheckedMs, long intervalMs) {
