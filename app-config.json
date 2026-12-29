@@ -1,5 +1,6 @@
 {
   "$schema": "./app-config.schema.json",
+  "schema_version": 1,
   "app": {
     "name": "Saveetha Engineering College",
     "about_url": "https://play.google.com/store/apps/dev?id=8997229119513586660&hl=en_US&gl=US",

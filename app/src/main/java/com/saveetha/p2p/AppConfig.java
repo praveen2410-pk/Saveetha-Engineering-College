@@ -11,21 +11,40 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public final class AppConfig {
     private static final String TAG = "AppConfig";
     public static final String CONFIG_FILE_NAME = "app-config.json";
+    public static final String REMOTE_CONFIG_URL =
+            "https://raw.githubusercontent.com/praveen2410-pk/Saveetha-Engineering-College/master/app-config.json";
+    public static final int SUPPORTED_SCHEMA_VERSION = 1;
+    public static final long DEFAULT_REFRESH_INTERVAL_MS = 6L * 60L * 60L * 1000L; // 6 hours
+    public static final int MAX_REMOTE_CONFIG_BYTES = 1024 * 1024; // 1 MB
 
+    private static final Set<String> VALID_CARD_TYPES = new HashSet<>(Arrays.asList(
+            "webview", "submenu", "activity", "dial", "external_url", "coming_soon"
+    ));
+    private static final Set<String> VALID_ACTIVITY_TARGETS = new HashSet<>(Arrays.asList(
+            "cgpa_calculator", "notes", "coding_profiles"
+    ));
+
+    public final int schemaVersion;
     public final String appName;
     public final String aboutUrl;
     public final String helpEmail;
     public final List<CardItem> cards;
 
-    private AppConfig(String appName, String aboutUrl, String helpEmail, List<CardItem> cards) {
+    private AppConfig(int schemaVersion, String appName, String aboutUrl, String helpEmail, List<CardItem> cards) {
+        this.schemaVersion = schemaVersion;
         this.appName = appName;
         this.aboutUrl = aboutUrl;
         this.helpEmail = helpEmail;
@@ -33,6 +52,20 @@ public final class AppConfig {
     }
 
     public static AppConfig load(Context context) {
+        return AppConfigManager.loadActiveConfig(context);
+    }
+
+    public static AppConfig loadFromAssets(Context context) {
+        try {
+            String json = readAssetJson(context);
+            return fromJson(json);
+        } catch (IOException | JSONException e) {
+            Log.e(TAG, "Failed to load " + CONFIG_FILE_NAME, e);
+            return new AppConfig(SUPPORTED_SCHEMA_VERSION, "", "", "", Collections.emptyList());
+        }
+    }
+
+    static String readAssetJson(Context context) throws IOException {
         try (InputStream is = context.getAssets().open(CONFIG_FILE_NAME);
              BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
@@ -40,16 +73,155 @@ public final class AppConfig {
             while ((line = reader.readLine()) != null) {
                 sb.append(line).append('\n');
             }
-            return fromJson(sb.toString());
-        } catch (IOException | JSONException e) {
-            Log.e(TAG, "Failed to load " + CONFIG_FILE_NAME, e);
-            return new AppConfig("", "", "", Collections.emptyList());
+            return sb.toString();
         }
     }
 
     public static AppConfig fromJson(String json) throws JSONException {
         JSONObject root = new JSONObject(json);
+        int schemaVersion = root.optInt("schema_version", SUPPORTED_SCHEMA_VERSION);
+        return parseFromRoot(root, schemaVersion);
+    }
 
+    public static AppConfig validateForRemoteUpdate(String json) throws JSONException {
+        if (json == null || json.trim().isEmpty()) {
+            throw new JSONException("Config JSON is empty");
+        }
+        if (json.getBytes(StandardCharsets.UTF_8).length > MAX_REMOTE_CONFIG_BYTES) {
+            throw new JSONException("Config JSON exceeds maximum allowed size");
+        }
+
+        JSONObject root = new JSONObject(json);
+        int schemaVersion = parseAndValidateSchemaVersion(root);
+
+        if (root.has("app") && !root.isNull("app") && !(root.opt("app") instanceof JSONObject)) {
+            throw new JSONException("'app' must be an object");
+        }
+        if (root.has("defaults") && !root.isNull("defaults") && !(root.opt("defaults") instanceof JSONObject)) {
+            throw new JSONException("'defaults' must be an object");
+        }
+
+        JSONArray cardsArray = root.optJSONArray("cards");
+        if (cardsArray == null || cardsArray.length() == 0) {
+            throw new JSONException("'cards' must be a non-empty array");
+        }
+
+        Set<String> seenIds = new HashSet<>();
+        validateCardArray(cardsArray, seenIds);
+
+        AppConfig parsed = parseFromRoot(root, schemaVersion);
+        if (parsed.cards.isEmpty()) {
+            throw new JSONException("Config must contain at least one enabled card");
+        }
+        return parsed;
+    }
+
+    private static int parseAndValidateSchemaVersion(JSONObject root) throws JSONException {
+        if (!root.has("schema_version") || root.isNull("schema_version")) {
+            return SUPPORTED_SCHEMA_VERSION;
+        }
+        Object raw = root.get("schema_version");
+        if (!(raw instanceof Number)) {
+            throw new JSONException("'schema_version' must be an integer");
+        }
+        double asDouble = ((Number) raw).doubleValue();
+        if (asDouble != Math.rint(asDouble)) {
+            throw new JSONException("'schema_version' must be an integer");
+        }
+        int version = (int) asDouble;
+        if (version < 1) {
+            throw new JSONException("'schema_version' must be >= 1");
+        }
+        if (version > SUPPORTED_SCHEMA_VERSION) {
+            throw new JSONException("Unsupported schema_version: " + version);
+        }
+        return version;
+    }
+
+    private static void validateCardArray(JSONArray array, Set<String> seenIds) throws JSONException {
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject obj = array.optJSONObject(i);
+            if (obj == null) {
+                throw new JSONException("Card at index " + i + " must be an object");
+            }
+            String id = obj.optString("id", "").trim();
+            String name = obj.optString("name", "").trim();
+            String type = obj.optString("type", "").trim();
+            if (id.isEmpty()) {
+                throw new JSONException("Card at index " + i + " is missing 'id'");
+            }
+            if (!seenIds.add(id)) {
+                throw new JSONException("Duplicate card id: " + id);
+            }
+            if (name.isEmpty()) {
+                throw new JSONException("Card '" + id + "' is missing 'name'");
+            }
+            if (!VALID_CARD_TYPES.contains(type)) {
+                throw new JSONException("Card '" + id + "' has unsupported type: " + type);
+            }
+
+            boolean enabled = obj.optBoolean("enabled", true);
+            String lottieUrl = obj.optString("lottie_url", "").trim();
+            if (!lottieUrl.isEmpty() && !isValidHttpUrl(lottieUrl)) {
+                throw new JSONException("Card '" + id + "' has invalid lottie_url");
+            }
+
+            if (enabled) {
+                switch (type) {
+                    case "webview":
+                    case "external_url":
+                        if (!isValidHttpUrl(obj.optString("url", "").trim())) {
+                            throw new JSONException("Card '" + id + "' has invalid or missing URL");
+                        }
+                        break;
+                    case "activity":
+                        String target = obj.optString("target", "").trim();
+                        if (!VALID_ACTIVITY_TARGETS.contains(target)) {
+                            throw new JSONException("Card '" + id + "' has unsupported target: " + target);
+                        }
+                        break;
+                    case "dial":
+                        if (obj.optString("phone", "").trim().isEmpty()) {
+                            throw new JSONException("Card '" + id + "' is missing 'phone'");
+                        }
+                        break;
+                    case "submenu":
+                        JSONArray items = obj.optJSONArray("items");
+                        if (items == null) {
+                            throw new JSONException("Submenu card '" + id + "' is missing 'items' array");
+                        }
+                        validateCardArray(items, seenIds);
+                        break;
+                    case "coming_soon":
+                    default:
+                        break;
+                }
+            } else if ("submenu".equals(type)) {
+                JSONArray items = obj.optJSONArray("items");
+                if (items != null) {
+                    validateCardArray(items, seenIds);
+                }
+            }
+        }
+    }
+
+    static boolean isValidHttpUrl(String url) {
+        if (url == null || url.isEmpty()) return false;
+        String lower = url.toLowerCase(Locale.ROOT);
+        if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
+            return false;
+        }
+        try {
+            URI uri = new URI(url);
+            String scheme = uri.getScheme();
+            String host = uri.getHost();
+            return scheme != null && host != null && !host.isEmpty();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static AppConfig parseFromRoot(JSONObject root, int schemaVersion) {
         JSONObject appObj = root.optJSONObject("app");
         String appName = appObj != null ? appObj.optString("name", "") : root.optString("app_name", "");
         String aboutUrl = appObj != null ? appObj.optString("about_url", "") : root.optString("about_url", "");
@@ -60,7 +232,7 @@ public final class AppConfig {
         WebViewOptions baseOptions = WebViewOptions.fromJson(defaultWebView, WebViewOptions.DEFAULT);
 
         List<CardItem> cards = parseCards(root.optJSONArray("cards"), baseOptions);
-        return new AppConfig(appName, aboutUrl, helpEmail, cards);
+        return new AppConfig(schemaVersion, appName, aboutUrl, helpEmail, cards);
     }
 
     public static List<CardItem> parseCards(JSONArray array, WebViewOptions defaults) {
