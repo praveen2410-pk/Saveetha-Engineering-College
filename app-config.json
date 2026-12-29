@@ -1,0 +1,293 @@
+{
+  "$schema": "./app-config.schema.json",
+  "app": {
+    "name": "Saveetha Engineering College",
+    "about_url": "https://play.google.com/store/apps/dev?id=8997229119513586660&hl=en_US&gl=US",
+    "help_email": "p2psystemsofficial@gmail.com"
+  },
+  "defaults": {
+    "webview": {
+      "swipe_refresh": false,
+      "enable_cookies": false,
+      "enable_zoom": false,
+      "no_cache": false,
+      "check_network": false,
+      "mixed_content": false,
+      "allow_http": true
+    }
+  },
+  "cards": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "saveethalogo",
+      "type": "webview",
+      "url": "https://saveetha.ac.in/",
+      "enabled": true
+    },
+    {
+      "id": "lms_moodle",
+      "name": "LMS / Moodle",
+      "icon": "moodle",
+      "type": "submenu",
+      "header_icon": "moodle1",
+      "lottie_url": "https://lottie.host/fe2346e6-ef50-4ba5-81ef-04620ab587e3/vQStmxbZK1.json",
+      "enabled": true,
+      "items": [
+        {
+          "id": "programming",
+          "name": "Programming",
+          "icon": "training",
+          "type": "webview",
+          "url": "http://training.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "training",
+          "name": "Training",
+          "icon": "apti",
+          "type": "webview",
+          "url": "http://lms.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "ai_2",
+          "name": "AI 2",
+          "icon": "ai2",
+          "type": "webview",
+          "url": "https://lms2.ai.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "cse_2",
+          "name": "CSE 2",
+          "icon": "cse2",
+          "type": "webview",
+          "url": "https://lms2.cse.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "ai",
+          "name": "AI",
+          "icon": "ai",
+          "type": "webview",
+          "url": "http://lms.ai.saveetha.ac.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "cse",
+          "name": "CSE",
+          "icon": "cse1",
+          "type": "webview",
+          "url": "http://lms.cse.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "soft_skill",
+          "name": "Soft Skill",
+          "icon": "emp",
+          "type": "webview",
+          "url": "https://lms2.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "eee",
+          "name": "EEE",
+          "icon": "eee",
+          "type": "webview",
+          "url": "https://lms2.eee.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "ece",
+          "name": "ECE",
+          "icon": "ece",
+          "type": "webview",
+          "url": "https://lms2.ece.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "it",
+          "name": "IT",
+          "icon": "it",
+          "type": "webview",
+          "url": "http://lms.it.saveetha.in/",
+          "webview": {
+            "enable_zoom": true,
+            "no_cache": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "icon": "hostel",
+      "type": "coming_soon",
+      "message": "Feature coming soon...",
+      "enabled": true
+    },
+    {
+      "id": "exam_slot_booking",
+      "name": "Exam Slot Booking",
+      "icon": "slotbook",
+      "type": "submenu",
+      "header_icon": "slotbook",
+      "lottie_url": "https://lottie.host/34bda658-f981-4d51-8963-08c7d10c8217/lkVZ16Cueq.json",
+      "enabled": true,
+      "items": [
+        {
+          "id": "seb_assessment",
+          "name": "SEB Assessment",
+          "icon": "cia",
+          "type": "webview",
+          "url": "https://lms2.ai.saveetha.in/mod/scheduler/view.php?id=36298",
+          "webview": {
+            "swipe_refresh": true,
+            "enable_cookies": true,
+            "mixed_content": true
+          },
+          "enabled": true
+        },
+        {
+          "id": "viva",
+          "name": "VIVA",
+          "icon": "skills",
+          "type": "webview",
+          "url": "https://lms2.ai.saveetha.in/mod/scheduler/view.php?id=36137",
+          "webview": {
+            "swipe_refresh": true,
+            "enable_cookies": true,
+            "mixed_content": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "camu",
+      "name": "Camu",
+      "icon": "camu",
+      "type": "webview",
+      "url": "https://www.mycamu.co.in/",
+      "webview": {
+        "enable_zoom": true
+      },
+      "enabled": true
+    },
+    {
+      "id": "simats_foods",
+      "name": "SIMATS Foods",
+      "icon": "secfood",
+      "type": "webview",
+      "url": "https://life.saveetha.com/",
+      "webview": {
+        "enable_cookies": true,
+        "check_network": true,
+        "allow_http": false
+      },
+      "enabled": true
+    },
+    {
+      "id": "events",
+      "name": "Events",
+      "icon": "event",
+      "type": "webview",
+      "url": "https://events.saveetha.in/login/",
+      "enabled": true
+    },
+    {
+      "id": "cgpa_calculator",
+      "name": "CGPA Calculator",
+      "icon": "portal",
+      "type": "activity",
+      "target": "cgpa_calculator",
+      "enabled": true
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "icon": "notes",
+      "type": "activity",
+      "target": "notes",
+      "enabled": true
+    },
+    {
+      "id": "coding_profiles",
+      "name": "Coding Profiles",
+      "icon": "coding",
+      "type": "activity",
+      "target": "coding_profiles",
+      "enabled": true
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "icon": "bus",
+      "type": "coming_soon",
+      "message": "Feature coming soon...",
+      "enabled": true
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "icon": "phone",
+      "type": "dial",
+      "phone": "+91 89399 02737",
+      "enabled": true
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "icon": "youtube",
+      "type": "webview",
+      "url": "https://www.youtube.com/@saveethaengineeringcollege1624",
+      "enabled": true
+    },
+    {
+      "id": "placements",
+      "name": "Placements",
+      "icon": "placement",
+      "type": "webview",
+      "url": "http://saveetha.ac.in/index.php/placements/placed-list-2022",
+      "enabled": true
+    }
+  ]
+}

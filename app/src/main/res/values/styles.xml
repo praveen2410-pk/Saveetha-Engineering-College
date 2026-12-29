@@ -1,57 +1,34 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
     <!-- Main App Theme -->
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <!-- App Colors -->
         <item name="colorPrimary">#3F51B5</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">#DF3023</item>
-
-        <!-- Material You support -->
-        <item name="colorPrimaryVariant">#7F0000</item>
+        <item name="colorPrimaryVariant">#1565C0</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#4A148C</item>
-        <item name="colorSecondaryVariant">#2C003E</item>
+        <item name="colorSecondary">#18A3FE</item>
+        <item name="colorSecondaryVariant">#0D47A1</item>
         <item name="colorOnSecondary">#FFFFFF</item>
-
-        <!-- Status bar & notch handling -->
-        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:statusBarColor">@color/gradient_end_color</item>
-        <item name="android:windowLightStatusBar">false</item>
-       <!-- Set to true if using light status bar icons -->
-
-        <!-- Custom toolbar style -->
+        <item name="colorAccent">#18A3FE</item>
+        <item name="android:windowBackground">@android:color/white</item>
         <item name="toolbarStyle">@style/CustomToolbar</item>
     </style>
 
     <!-- Custom Toolbar Style -->
     <style name="CustomToolbar" parent="Widget.AppCompat.Toolbar">
         <item name="titleTextAppearance">@style/ToolbarTitleText</item>
-        <item name="android:background">@color/gradient_start_color</item>
+        <item name="android:background">@color/gradient_end_color</item>
     </style>
 
     <!-- Toolbar title text appearance -->
     <style name="ToolbarTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <!-- Circle Image View Styling -->
     <style name="CircleImageView">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
-    </style>
-
-    <!-- Fullscreen fallback (optional) -->
-    <style name="Fullscreen" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimaryDark">#18a3fe</item>
-    </style>
-
-    <!-- WebView-specific theme (optional override) -->
-    <style name="WebViewTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#3F51B5</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">#DF3023</item>
     </style>
 
 </resources>

@@ -15,7 +15,79 @@ Now that I have passed out, I am pausing solo updates on this repo and opening i
 
 Anyone can make changes and open a pull request to `master`. I will review the changes, merge them into `master`, and publish the updated app to the Play Store.
 
-*(Full community setup and templates will be added later, so feel free to start contributing in the meantime.)*
+## Easy Card & URL Updates (`app-config.json`)
+
+All dashboard cards, names, icons, contact details, default WebView options, and portal URLs (including nested sub-menus like **LMS / Moodle** and **Exam Slot Booking**) are configured in a single file at the root of this repo:
+
+**[`app-config.json`](app-config.json)** *(validated with [`app-config.schema.json`](app-config.schema.json) for editor autocomplete and checks)*
+
+You **do not need to edit any Java or XML code** to update URLs, rename cards, reorder cards, hide a card, or add a new link. Gradle automatically packages `app-config.json` into the app on every build.
+
+### Structure Overview
+
+- **`app`**: App title (`name`), `about_url`, and `help_email`.
+- **`defaults.webview`**: Shared defaults for every WebView card (`swipe_refresh`, `enable_cookies`, `enable_zoom`, `no_cache`, `check_network`, `mixed_content`, `allow_http`).
+- **`cards`**: Array of dashboard cards. Each card can override WebView settings inside its own `"webview": { ... }` object.
+
+### Card Types
+
+Every card in `"cards"` (and inside any submenu's `"items"`) uses the same structure:
+
+| `type` | What it does | Key fields |
+| --- | --- | --- |
+| `"webview"` | Opens a URL inside the app | `"url"`, optional `"webview": { ... }` overrides |
+| `"submenu"` | Opens a grid of nested cards | `"items": [...]` (optional `"header_icon"`, `"lottie_url"`) |
+| `"activity"` | Opens a built-in screen | `"target"`: `"cgpa_calculator"`, `"notes"`, or `"coding_profiles"` |
+| `"dial"` | Opens the phone dialer | `"phone"` |
+| `"external_url"` | Opens a URL in the browser | `"url"` |
+| `"coming_soon"` | Shows a placeholder message | `"message"` |
+
+Set `"enabled": false` on any card to hide it without deleting it.
+
+### Example: Add a New WebView Card
+
+```json
+{
+  "id": "library",
+  "name": "Library",
+  "icon": "saveethalogo",
+  "type": "webview",
+  "url": "https://saveetha.ac.in/",
+  "webview": {
+    "enable_zoom": true,
+    "swipe_refresh": true
+  },
+  "enabled": true
+}
+```
+
+### Example: Submenu with Nested URLs
+
+```json
+{
+  "id": "lms_moodle",
+  "name": "LMS / Moodle",
+  "icon": "moodle",
+  "type": "submenu",
+  "header_icon": "moodle1",
+  "items": [
+    {
+      "id": "ai_2",
+      "name": "AI 2",
+      "icon": "ai2",
+      "type": "webview",
+      "url": "https://lms2.ai.saveetha.in/",
+      "webview": {
+        "enable_zoom": true,
+        "no_cache": true
+      },
+      "enabled": true
+    }
+  ]
+}
+```
+
+The `"icon"` value should match a drawable filename (without extension) in `app/src/main/res/drawable/` or `app/src/main/res/drawable-v24/`. If omitted or missing, the app falls back to `saveethalogo`.
 
 ## How to Contribute
 
@@ -24,31 +96,24 @@ Anyone can make changes and open a pull request to `master`. I will review the c
    ```bash
    git checkout -b my-feature
    ```
-3. Make your changes and test the app in Android Studio or on a device.
+3. Make your changes (for URL or card updates, edit `app-config.json`) and test the app in Android Studio or on a device.
 4. Push your branch and open a Pull Request against `master`.
 5. Once I review and merge your PR, the update will go out in the next Play Store release.
 
 ## What's in the App
 
-- **College Portals:** Quick links to Saveetha Home, department Moodle/LMS sites, MyCamu, Events, Hostel, Food portal, Exam/Viva slot booking, Placements, Bus/Transport, and the SEC YouTube channel.
+- **College Portals:** Configured via `app-config.json` (Saveetha Home, department Moodle/LMS sites, MyCamu, Events, Hostel, Food portal, Exam/Viva slot booking, Placements, Bus/Transport, and the SEC YouTube channel).
 - **GPA & CGPA Calculator:** Calculate semester GPA and overall CGPA (`manualcalculation.java`).
 - **Notes:** Save, view, edit, and delete personal notes locally using SQLite (`webviewnotes.java`).
 - **Coding Profiles:** Track GitHub and LeetCode profiles (`Coding.java`), with GeeksforGeeks and Coding Ninjas still to be finished.
-- **Contact & Help:** Direct college phone shortcut and support email option.
-
-## Things You Can Work On
-
-- Update any college or portal URLs that have changed.
-- Finish GeeksforGeeks and Coding Ninjas support in `Coding.java`.
-- Improve the UI, layouts, or dark mode support.
-- Fix bugs or add new tools useful for students.
+- **Contact & Help:** Phone shortcut and support email configured in `app-config.json`.
 
 ## Tech Stack
 
-- **Language:** Java
-- **Android SDK:** Min SDK 24, Compile & Target SDK 36
-- **Build:** Gradle 9.7.1, Android Gradle Plugin 8.12.3
-- **Libraries:** AndroidX (AppCompat, ConstraintLayout, CardView, Material, SwipeRefreshLayout, Room), Volley, Glide, Lottie, Google Play Services Maps, Firebase (Auth, Storage, Messaging)
+- **Language:** Java (17)
+- **Android SDK:** Min SDK 24, Compile & Target SDK 37
+- **Build:** Gradle 9.7.1, Android Gradle Plugin 9.5.3
+- **Libraries:** AndroidX (AppCompat, ConstraintLayout, CardView, Material, Activity, SwipeRefreshLayout), Volley, Glide, Lottie
 
 ## Running Locally
 

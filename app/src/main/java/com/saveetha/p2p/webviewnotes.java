@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -11,13 +12,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-
 import java.util.List;
 
 public class webviewnotes extends AppCompatActivity implements NoteRecyclerAdapter.OnNoteClickListener {
 
-    private RecyclerView noteRecyclerView;
-    private FloatingActionButton newNoteButton;
     private NoteRecyclerAdapter adapter;
     private DatabaseHelper databaseHelper;
     private List<Note> notes;
@@ -25,32 +23,40 @@ public class webviewnotes extends AppCompatActivity implements NoteRecyclerAdapt
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdgeDarkStatusBar(this);
         setContentView(R.layout.webviewnotes);
 
-        // Initialize RecyclerView, FloatingActionButton, and DatabaseHelper
-        noteRecyclerView = findViewById(R.id.noteRecyclerView);
-        newNoteButton = findViewById(R.id.newNoteButton);
+        RecyclerView noteRecyclerView = findViewById(R.id.noteRecyclerView);
+        FloatingActionButton newNoteButton = findViewById(R.id.newNoteButton);
+
+        InsetsHelper.applyTopBarAndContentInsets(findViewById(R.id.toolbar), noteRecyclerView, false);
+        InsetsHelper.applyMarginInsets(newNoteButton, false);
+
         databaseHelper = new DatabaseHelper(this);
 
-        // Fetch notes from database and set up RecyclerView
         notes = fetchNotesFromDatabase();
         adapter = new NoteRecyclerAdapter(this, notes, this);
         noteRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         noteRecyclerView.setAdapter(adapter);
 
-        // Listener to add new note
-        newNoteButton.setOnClickListener(view -> {
-            Intent intent = new Intent(webviewnotes.this, NoteDetailActivity.class);
-            startActivity(intent);
+        newNoteButton.setOnClickListener(view ->
+                startActivity(new Intent(webviewnotes.this, NoteDetailActivity.class)));
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(webviewnotes.this, dash.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                startActivity(intent);
+                finish();
+            }
         });
     }
 
-    // Fetch notes from the database
     private List<Note> fetchNotesFromDatabase() {
         return databaseHelper.getAllNotes();
     }
 
-    // Handle single click on a note to open its details
     @Override
     public void onNoteClick(Note note) {
         Intent intent = new Intent(webviewnotes.this, NoteDetailActivity.class);
@@ -58,21 +64,14 @@ public class webviewnotes extends AppCompatActivity implements NoteRecyclerAdapt
         startActivity(intent);
     }
 
-    // Handle long-click on a note to delete it
     @Override
     public void onNoteLongClick(Note note) {
-        // Show confirmation dialog before deleting
         new AlertDialog.Builder(this)
                 .setTitle("Delete Note")
                 .setMessage("Are you sure you want to delete this note?")
                 .setPositiveButton("Yes", (dialog, which) -> {
-                    // If user confirms, delete the note
-                    databaseHelper.deleteNoteById(note.getId()); // Delete from database
-
-                    // Fetch the updated list of notes and update the RecyclerView
-                    List<Note> updatedNotes = fetchNotesFromDatabase(); // Fetch updated notes
-                    adapter.updateNotes(updatedNotes); // Update the RecyclerView with the new notes list
-
+                    databaseHelper.deleteNoteById(note.getId());
+                    adapter.updateNotes(fetchNotesFromDatabase());
                     Toast.makeText(this, "Note deleted", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
@@ -82,26 +81,17 @@ public class webviewnotes extends AppCompatActivity implements NoteRecyclerAdapt
     @Override
     protected void onResume() {
         super.onResume();
-
-        // Reload notes from the database
         notes = fetchNotesFromDatabase();
-
-        // Update the adapter with the new notes list
         if (adapter != null) {
             adapter.updateNotes(notes);
         }
     }
+
     @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        Intent intent = new Intent(webviewnotes.this, dash.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT); // Bring MainActivity to the front
-        startActivity(intent);
-        finish(); // Finish the current activity to avoid stacking
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
-
-
-
-
-
 }

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saveetha Engineering College App Config",
+  "description": "Configuration for app metadata, default WebView behavior, dashboard cards, and nested submenu links.",
+  "type": "object",
+  "required": ["app", "cards"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "app": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Toolbar title displayed on the home screen."
+        },
+        "about_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL opened when tapping About Us in the menu."
+        },
+        "help_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address used when tapping Help in the menu."
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "webview": {
+          "$ref": "#/$defs/webviewOptions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
+  },
+  "$defs": {
+    "webviewOptions": {
+      "type": "object",
+      "description": "WebView behavior settings.",
+      "properties": {
+        "swipe_refresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow pull-to-refresh inside the WebView."
+        },
+        "enable_cookies": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable first- and third-party cookies."
+        },
+        "enable_zoom": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow pinch-to-zoom controls."
+        },
+        "no_cache": {
+          "type": "boolean",
+          "default": false,
+          "description": "Always fetch fresh content instead of using cache."
+        },
+        "check_network": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show an offline warning instead of loading when disconnected."
+        },
+        "mixed_content": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow HTTP resources inside HTTPS pages."
+        },
+        "allow_http": {
+          "type": "boolean",
+          "default": true,
+          "description": "Set false to block non-HTTPS navigation."
+        }
+      },
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the card."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display title shown on the card and screen toolbar."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Drawable resource name without extension (e.g. saveethalogo)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["webview", "submenu", "activity", "dial", "external_url", "coming_soon"],
+          "description": "Action performed when tapping the card."
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Set false to hide the card without deleting it."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Target URL for webview or external_url cards."
+        },
+        "webview": {
+          "$ref": "#/$defs/webviewOptions",
+          "description": "Optional per-card WebView overrides."
+        },
+        "header_icon": {
+          "type": "string",
+          "description": "Optional header drawable for submenu screens."
+        },
+        "lottie_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional Lottie JSON animation URL for submenu headers."
+        },
+        "items": {
+          "type": "array",
+          "description": "Nested cards displayed inside a submenu.",
+          "items": {
+            "$ref": "#/$defs/card"
+          }
+        },
+        "target": {
+          "type": "string",
+          "enum": ["cgpa_calculator", "notes", "coding_profiles"],
+          "description": "Built-in screen key for activity cards."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number opened in the dialer for dial cards."
+        },
+        "message": {
+          "type": "string",
+          "description": "Message shown for coming_soon cards."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "webview" } }
+          },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "external_url" } }
+          },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "submenu" } }
+          },
+          "then": { "required": ["items"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "activity" } }
+          },
+          "then": { "required": ["target"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "dial" } }
+          },
+          "then": { "required": ["phone"] }
+        }
+      ]
+    }
+  }
+}

@@ -3,64 +3,68 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:background="#fff"
     android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="16dp"
     tools:context=".MainActivity">
-
-    <!-- ImageView for College Logo -->
-
 
     <ImageView
         android:id="@+id/imageview"
-        android:layout_width="380dp"
-        android:layout_height="497dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_marginTop="24dp"
-        android:contentDescription="College Logo"
-        android:scaleType="centerInside"
+        android:layout_marginBottom="16dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/from_p2p"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.41"
+        app:layout_constraintHeight_max="360dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="320dp"
         app:srcCompat="@drawable/saveethalogo" />
-
-    <ImageView
-        android:id="@+id/developerLogo"
-        android:layout_width="220dp"
-        android:layout_height="126dp"
-        android:layout_marginBottom="8dp"
-        android:contentDescription="Developer Logo"
-        android:scaleType="centerInside"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:srcCompat="@drawable/p2p" />
 
     <TextView
         android:id="@+id/from_p2p"
-        android:layout_width="110dp"
-        android:layout_height="21dp"
-        android:layout_marginEnd="156dp"
-        android:autoSizeMaxTextSize="1000dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
         android:gravity="center"
         android:text="from"
-
         android:textColor="@android:color/holo_blue_dark"
         android:textSize="14sp"
         app:layout_constraintBottom_toTopOf="@+id/developerLogo"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageview"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/developerLogo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="12dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="Developer Logo"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/textView"
+        app:layout_constraintDimensionRatio="220:100"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="180dp"
+        app:srcCompat="@drawable/p2p" />
 
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         android:gravity="center"
-        android:text="Version 2.0"
-        android:textColor="@android:color/darker_gray"
+        android:text="@string/app_version"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

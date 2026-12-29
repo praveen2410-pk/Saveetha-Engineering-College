@@ -4,12 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.12.3'
-        classpath 'com.google.gms:google-services:4.4.2'
-        classpath "com.airbnb.android:lottie:3.4.0"
-
-
-
+        classpath 'com.android.tools.build:gradle:9.5.3'
     }
 }
 

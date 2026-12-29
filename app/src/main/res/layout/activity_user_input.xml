@@ -1,65 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F5F5F5">
+    android:background="@color/surface_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true">
 
-    <!-- Heading -->
-    <TextView
-        android:id="@+id/heading"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Enter Username"
-        android:textColor="#006064"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <!-- Platform Name -->
-    <TextView
-        android:id="@+id/platformNameTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Platform"
-        android:textColor="#880E4F"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
-
-    <!-- Username Input -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:boxBackgroundMode="outline"
-        app:boxStrokeColor="#B71C1C"
-        app:hintTextColor="#B71C1C">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/userInputEditText"
+        <TextView
+            android:id="@+id/heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint=" Username"
-            android:inputType="text"
-            android:textColor="#000000"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:text="Enter Username"
+            android:textColor="#006064"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-            android:textSize="16sp" />
-    </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            android:id="@+id/platformNameTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="Platform"
+            android:textColor="#880E4F"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-    <!-- Search Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/searchButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="Search"
-        android:textColor="#FFFFFF"
-        app:backgroundTint="#B71C1C"
-        app:cornerRadius="8dp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="#B71C1C"
+            app:hintTextColor="#B71C1C">
 
-</LinearLayout>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/userInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username"
+                android:inputType="text"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/searchButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:minWidth="160dp"
+            android:text="Search"
+            android:textColor="@android:color/white"
+            app:backgroundTint="#B71C1C"
+            app:cornerRadius="10dp" />
+
+    </LinearLayout>
+</ScrollView>

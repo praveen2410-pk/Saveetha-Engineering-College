@@ -4,48 +4,46 @@ package com.saveetha.p2p;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import android.widget.EditText;
-import androidx.appcompat.app.AppCompatActivity;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class NoteDetailActivity extends AppCompatActivity {
 
     private EditText noteHeadingEditText;
     private EditText noteDetailsEditText;
-    private FloatingActionButton saveNoteButton;
-
     private long noteId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdgeDarkStatusBar(this);
         setContentView(R.layout.activity_note_detail);
+        InsetsHelper.applyTopBarAndContentInsets(findViewById(R.id.toolbar), findViewById(R.id.contentContainer), true);
+        InsetsHelper.applyMarginInsets(findViewById(R.id.saveNoteButton), true);
 
         noteHeadingEditText = findViewById(R.id.noteHeadingEditText);
         noteDetailsEditText = findViewById(R.id.noteDetailsEditText);
-        saveNoteButton = findViewById(R.id.saveNoteButton);
+        FloatingActionButton saveNoteButton = findViewById(R.id.saveNoteButton);
 
-        // Get noteId from the intent (if available)
         noteId = getIntent().getLongExtra("noteId", -1);
-
         if (noteId != -1) {
-            // Load existing note details for editing
             loadNoteDetails(noteId);
         }
 
-        // Set click listener for saving a note
         saveNoteButton.setOnClickListener(view -> saveNote());
     }
 
     private void loadNoteDetails(long noteId) {
-        DatabaseHelper databaseHelper = new DatabaseHelper(this);
-        Note note = databaseHelper.getNoteById(noteId);
-
-        if (note != null) {
-            noteHeadingEditText.setText(note.getHeading());
-            noteDetailsEditText.setText(note.getDetails());
+        try (DatabaseHelper databaseHelper = new DatabaseHelper(this)) {
+            Note note = databaseHelper.getNoteById(noteId);
+            if (note != null) {
+                noteHeadingEditText.setText(note.getHeading());
+                noteDetailsEditText.setText(note.getDetails());
+            }
         }
     }
 
@@ -53,35 +51,30 @@ public class NoteDetailActivity extends AppCompatActivity {
         String heading = noteHeadingEditText.getText().toString();
         String details = noteDetailsEditText.getText().toString();
 
-        // Validate input
         if (TextUtils.isEmpty(heading)) {
             Toast.makeText(this, "Please enter a heading", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        DatabaseHelper databaseHelper = new DatabaseHelper(this);
-
-        if (noteId == -1) {
-            // New note
-            long newNoteId = databaseHelper.insertNote(heading, details);
-            if (newNoteId != -1) {
-                Toast.makeText(this, "Note saved successfully", Toast.LENGTH_SHORT).show();
+        try (DatabaseHelper databaseHelper = new DatabaseHelper(this)) {
+            if (noteId == -1) {
+                long newNoteId = databaseHelper.insertNote(heading, details);
+                if (newNoteId != -1) {
+                    Toast.makeText(this, "Note saved successfully", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, "Error saving note", Toast.LENGTH_SHORT).show();
+                }
             } else {
-                Toast.makeText(this, "Error saving note", Toast.LENGTH_SHORT).show();
-            }
-        } else {
-            // Existing note
-            boolean updated = databaseHelper.updateNote(noteId, heading, details);
-            if (updated) {
-                Toast.makeText(this, "Note updated successfully", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, "Error updating note", Toast.LENGTH_SHORT).show();
+                boolean updated = databaseHelper.updateNote(noteId, heading, details);
+                if (updated) {
+                    Toast.makeText(this, "Note updated successfully", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, "Error updating note", Toast.LENGTH_SHORT).show();
+                }
             }
         }
 
-        // Navigate back to the main page
-        Intent intent = new Intent(this, webviewnotes.class);
-        startActivity(intent);
+        startActivity(new Intent(this, webviewnotes.class));
         finish();
     }
 

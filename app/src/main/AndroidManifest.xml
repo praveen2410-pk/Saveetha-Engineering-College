@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools" >
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission
-        android:name="android.permission.ACCESS_FINE_LOCATION"
-        tools:ignore="CoarseFineLocation" />
+
+    <queries>
+        <package android:name="com.google.android.gm" />
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -16,78 +21,43 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
-        tools:ignore="AllowBackup" >
+        tools:ignore="AllowBackup">
+        <activity
+            android:name=".WebViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SubMenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ComingSoonActivity"
+            android:exported="false" />
         <activity
             android:name=".Coding"
             android:exported="false" />
-        <activity android:name=".UserInputActivity" />
-        <activity android:name=".ProfileActivity" />
+        <activity
+            android:name=".UserInputActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
         <activity
             android:name=".manualcalculation"
             android:exported="false" />
         <activity
-            android:name=".aboutus"
-            android:exported="false" />
-        <activity
-            android:name=".webview1"
-            android:exported="false" />
-        <activity
-            android:name=".student_login"
-            android:exported="false" />
-        <activity
-            android:name=".driver_login"
-            android:exported="false" />
-        <activity
-            android:name=".webview10"
-            android:exported="false"
-            android:theme="@style/Fullscreen" />
-        <activity
-            android:name=".webview6"
-            android:exported="false" />
-        <activity
-            android:name=".webview3"
-            android:exported="false" />
-        <activity
-            android:name=".webview4"
-            android:exported="false" />
-        <activity
-            android:name=".webview7"
-            android:exported="false" />
-        <activity
-            android:name=".webview8"
-            android:exported="false" />
-        <activity
-            android:name=".webview9"
-            android:exported="false" />
-        <activity
-            android:name=".webview5"
-            android:exported="false" />
-        <activity
-            android:name=".webview"
-            android:exported="false" />
-        <activity
             android:name=".dash"
-            android:exported="false"
-            android:theme="@style/Fullscreen" />
+            android:exported="false" />
         <activity
             android:name=".webviewnotes"
-            android:exported="false"
-            android:theme="@style/Fullscreen" />
-        <activity
-            android:name=".Note"
-            android:exported="false"
-            android:theme="@style/Fullscreen"
-            tools:ignore="Instantiatable" />
+            android:exported="false" />
         <activity
             android:name=".NoteDetailActivity"
             android:exported="false"
-            android:theme="@style/Fullscreen" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MainActivity"
-            android:exported="true" > <!-- Add android:exported here -->
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

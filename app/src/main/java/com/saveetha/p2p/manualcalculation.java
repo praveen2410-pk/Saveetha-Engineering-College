@@ -8,18 +8,20 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class manualcalculation extends AppCompatActivity {
 
     private LinearLayout subjectContainer;
     private int subjectCount = 0;
-    private List<Pair<Double, Integer>> semesterData = new ArrayList<>(); // List to store (GPA, Total Credits) for each semester
+    private final List<Pair<Double, Integer>> semesterData = new ArrayList<>();
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_manualcalculation); // link XML
+        InsetsHelper.enableEdgeToEdgeLightBars(this);
+        setContentView(R.layout.activity_manualcalculation);
+        InsetsHelper.applySystemBarInsets(findViewById(R.id.root), true);
 
         subjectContainer = findViewById(R.id.subjectContainer);
 
@@ -36,11 +38,10 @@ public class manualcalculation extends AppCompatActivity {
             int totalCredits = getTotalCredits();
 
             if (totalCredits > 0) {
-                // Store the semester GPA and total credits
                 semesterData.add(new Pair<>(gpa, totalCredits));
-                resultTextView.setText(String.format("Semester GPA: %.2f", gpa));
-                totalCreditsTextView.setText(String.format("Total Credits: %d", totalCredits));
-                clearSubjectRows();  // Clear the subjects for the next semester
+                resultTextView.setText(String.format(Locale.getDefault(), "Semester GPA: %.2f", gpa));
+                totalCreditsTextView.setText(String.format(Locale.getDefault(), "Total Credits: %d", totalCredits));
+                clearSubjectRows();
             } else {
                 Toast.makeText(this, "Please add subjects", Toast.LENGTH_SHORT).show();
             }
@@ -49,7 +50,7 @@ public class manualcalculation extends AppCompatActivity {
         calculateCgpaButton.setOnClickListener(view -> {
             if (!semesterData.isEmpty()) {
                 double cgpa = calculateCGPA();
-                resultTextView.setText(String.format("CGPA: %.2f", cgpa));
+                resultTextView.setText(String.format(Locale.getDefault(), "CGPA: %.2f", cgpa));
             } else {
                 Toast.makeText(this, "Please add GPA for at least one semester", Toast.LENGTH_SHORT).show();
             }

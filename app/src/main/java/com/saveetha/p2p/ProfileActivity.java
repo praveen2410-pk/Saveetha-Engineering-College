@@ -17,7 +17,9 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdgeLightBars(this);
         setContentView(R.layout.activity_profile);
+        InsetsHelper.applySystemBarInsets(findViewById(R.id.root), false);
 
         // Initialize UI elements
         platformNameTextView = findViewById(R.id.platformNameTextView);

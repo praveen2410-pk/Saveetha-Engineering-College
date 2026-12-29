@@ -30,7 +30,9 @@ public class UserInputActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        InsetsHelper.enableEdgeToEdgeLightBars(this);
         setContentView(R.layout.activity_user_input);
+        InsetsHelper.applySystemBarInsets(findViewById(R.id.root), true);
 
         // Initialize UI elements
         platformNameTextView = findViewById(R.id.platformNameTextView);

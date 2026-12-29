@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@color/surface_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,80 +14,76 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header with Platform Name -->
         <TextView
             android:id="@+id/platformNameTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
             android:gravity="center"
             android:text="Platform"
             android:textColor="#006064"
             android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textStyle="bold" />
 
-        <!-- Profile Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="16dp">
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
-                <!-- Profile Photo -->
                 <ImageView
                     android:id="@+id/profileImageView"
                     android:layout_width="100dp"
                     android:layout_height="100dp"
                     android:layout_gravity="center"
                     android:contentDescription="Profile photo"
-                    android:src="@android:drawable/ic_menu_gallery"
                     android:scaleType="centerCrop"
-                    app:shapeAppearanceOverlay="@style/CircleImageView" />
+                    android:src="@android:drawable/ic_menu_gallery" />
 
-                <!-- Username -->
                 <TextView
                     android:id="@+id/usernameTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     android:gravity="center"
                     android:text="Username"
                     android:textColor="#A99D28"
-                    android:textSize="27sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp" />
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
 
-                <!-- Additional Details -->
                 <TextView
                     android:id="@+id/detailsTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:gravity="center"
+                    android:lineSpacingExtra="4dp"
                     android:text="Details"
-                    android:textColor="#666666"
-                    android:textSize="16sp"
-                    android:layout_marginTop="8dp" />
+                    android:textColor="@color/text_secondary"
+                    android:textSize="16sp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Back Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/backButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:minWidth="140dp"
             android:text="Back"
-            android:textColor="#FFFFFF"
+            android:textColor="@android:color/white"
             app:backgroundTint="#B71C1C"
-            app:cornerRadius="8dp" />
+            app:cornerRadius="10dp" />
 
     </LinearLayout>
 </ScrollView>
