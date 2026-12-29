@@ -17,6 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 public class dash extends AppCompatActivity {
 
     private AppConfig appConfig;
+    private TextView toolbarTitle;
+    private CardGridAdapter cardAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +36,7 @@ public class dash extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         }
 
-        TextView toolbarTitle = findViewById(R.id.toolbarTitle);
+        toolbarTitle = findViewById(R.id.toolbarTitle);
         if (!appConfig.appName.isEmpty()) {
             toolbarTitle.setText(appConfig.appName);
         }
@@ -43,7 +45,21 @@ public class dash extends AppCompatActivity {
         InsetsHelper.applyTopBarAndContentInsets(toolbar, recyclerView, false);
 
         recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
-        recyclerView.setAdapter(new CardGridAdapter(appConfig.cards, card -> CardNavigator.open(this, card)));
+        cardAdapter = new CardGridAdapter(appConfig.cards, card -> CardNavigator.open(this, card));
+        recyclerView.setAdapter(cardAdapter);
+
+        AppConfigManager.refreshIfDue(this, this::applyConfig);
+    }
+
+    private void applyConfig(AppConfig updated) {
+        if (updated == null || isFinishing() || isDestroyed()) {
+            return;
+        }
+        this.appConfig = updated;
+        if (!updated.appName.isEmpty()) {
+            toolbarTitle.setText(updated.appName);
+        }
+        cardAdapter.updateItems(updated.cards);
     }
 
     @Override

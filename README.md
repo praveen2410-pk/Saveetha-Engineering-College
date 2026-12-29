@@ -19,9 +19,15 @@ Anyone can make changes and open a pull request to `master`. I will review the c
 
 All dashboard cards, names, icons, contact details, default WebView options, and portal URLs (including nested sub-menus like **LMS / Moodle** and **Exam Slot Booking**) are configured in a single file at the root of this repo:
 
-**[`app-config.json`](app-config.json)** *(validated with [`app-config.schema.json`](app-config.schema.json) for editor autocomplete and checks)*
+**[app-config.json](app-config.json)** *(validated with [app-config.schema.json](app-config.schema.json) for editor autocomplete and checks)*
 
-You **do not need to edit any Java or XML code** to update URLs, rename cards, reorder cards, hide a card, or add a new link. Gradle automatically packages `app-config.json` into the app on every build.
+You **do not need to edit any Java or XML code** to update URLs, rename cards, reorder cards, hide a card, or add a new link:
+
+- **Live updates without an APK rebuild:** Once merged into `master`, the app automatically fetches the latest `app-config.json` from GitHub in the background (with a **6-hour cooldown** and **`ETag` / `304 Not Modified`** checks so unchanged files download 0 bytes).
+- **Safe offline fallback:** Gradle still bundles `app-config.json` into the APK's `assets/` folder for first launch and offline use. The app also keeps the last validated remote copy in internal storage.
+- **Automatic PR validation:** [`.github/workflows/validate-app-config.yml`](.github/workflows/validate-app-config.yml) validates JSON syntax, schema conformance, unique card IDs, and `http://`/`https://` URLs on every pull request and push to `master`. Keep JSON changes backward-compatible, and only increment `schema_version` for breaking structure changes so older app installs ignore incompatible configs safely.
+
+*(Note: Adding brand-new drawable icons under `res/drawable/` still requires an app release; existing icons update live and missing icons fall back to `saveethalogo`.)*
 
 ### Structure Overview
 
