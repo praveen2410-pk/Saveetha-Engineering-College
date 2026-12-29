@@ -106,7 +106,7 @@ jobs:
 
           release_tag = f"v{version_name}"
           release_name = f"Saveetha Engineering College {release_tag} (code {version_code})"
-          apk_name = f"Saveetha-Engineering-College-v{version_name}-{version_code}.apk"
+          apk_name = f"Saveetha-v{version_name}-{version_code}.apk"
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"version_name={version_name}\n")
