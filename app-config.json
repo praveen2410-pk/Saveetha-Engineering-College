@@ -1,6 +1,8 @@
 {
   "$schema": "./app-config.schema.json",
   "schema_version": 1,
+  "config_version": 3,
+  "remote_config_url": "https://raw.githubusercontent.com/praveen2410-pk/Saveetha-Engineering-College/master/app-config.json",
   "app": {
     "name": "Saveetha Engineering College",
     "about_url": "https://play.google.com/store/apps/dev?id=8997229119513586660&hl=en_US&gl=US",
@@ -8,9 +10,9 @@
   },
   "defaults": {
     "webview": {
-      "swipe_refresh": false,
-      "enable_cookies": false,
-      "enable_zoom": false,
+      "swipe_refresh": true,
+      "enable_cookies": true,
+      "enable_zoom": true,
       "no_cache": false,
       "check_network": false,
       "mixed_content": false,
@@ -19,11 +21,35 @@
   },
   "cards": [
     {
-      "id": "home",
-      "name": "Home",
-      "icon": "saveethalogo",
-      "type": "webview",
-      "url": "https://saveetha.ac.in/",
+      "id": "attendance",
+      "name": "Attendance",
+      "icon": "skills",
+      "type": "activity",
+      "target": "attendance",
+      "enabled": true
+    },
+    {
+      "id": "timetable",
+      "name": "Timetable",
+      "icon": "event",
+      "type": "activity",
+      "target": "timetable",
+      "enabled": true
+    },
+    {
+      "id": "reminders",
+      "name": "Reminders",
+      "icon": "cia",
+      "type": "activity",
+      "target": "reminders",
+      "enabled": true
+    },
+    {
+      "id": "cgpa_calculator",
+      "name": "CGPA Calculator",
+      "icon": "portal",
+      "type": "activity",
+      "target": "cgpa_calculator",
       "enabled": true
     },
     {
@@ -158,14 +184,6 @@
       ]
     },
     {
-      "id": "hostel",
-      "name": "Hostel",
-      "icon": "hostel",
-      "type": "coming_soon",
-      "message": "Feature coming soon...",
-      "enabled": true
-    },
-    {
       "id": "exam_slot_booking",
       "name": "Exam Slot Booking",
       "icon": "slotbook",
@@ -203,13 +221,46 @@
       ]
     },
     {
+      "id": "notes",
+      "name": "Notes",
+      "icon": "notes",
+      "type": "activity",
+      "target": "notes",
+      "enabled": true
+    },
+    {
+      "id": "coding_profiles",
+      "name": "Coding Profiles",
+      "icon": "coding",
+      "type": "activity",
+      "target": "coding_profiles",
+      "enabled": true
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "icon": "bus",
+      "type": "activity",
+      "target": "bus",
+      "enabled": true
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "icon": "hostel",
+      "type": "activity",
+      "target": "hostel",
+      "enabled": true
+    },
+    {
       "id": "camu",
       "name": "Camu",
       "icon": "camu",
       "type": "webview",
       "url": "https://www.mycamu.co.in/",
       "webview": {
-        "enable_zoom": true
+        "enable_zoom": true,
+        "enable_cookies": true
       },
       "enabled": true
     },
@@ -235,43 +286,19 @@
       "enabled": true
     },
     {
-      "id": "cgpa_calculator",
-      "name": "CGPA Calculator",
-      "icon": "portal",
-      "type": "activity",
-      "target": "cgpa_calculator",
+      "id": "home",
+      "name": "Home",
+      "icon": "saveethalogo",
+      "type": "webview",
+      "url": "https://saveetha.ac.in/",
       "enabled": true
     },
     {
-      "id": "notes",
-      "name": "Notes",
-      "icon": "notes",
-      "type": "activity",
-      "target": "notes",
-      "enabled": true
-    },
-    {
-      "id": "coding_profiles",
-      "name": "Coding Profiles",
-      "icon": "coding",
-      "type": "activity",
-      "target": "coding_profiles",
-      "enabled": true
-    },
-    {
-      "id": "bus",
-      "name": "Bus",
-      "icon": "bus",
-      "type": "coming_soon",
-      "message": "Feature coming soon...",
-      "enabled": true
-    },
-    {
-      "id": "phone",
-      "name": "Phone",
-      "icon": "phone",
-      "type": "dial",
-      "phone": "+91 89399 02737",
+      "id": "placements",
+      "name": "Placements",
+      "icon": "placement",
+      "type": "webview",
+      "url": "http://saveetha.ac.in/index.php/placements/placed-list-2022",
       "enabled": true
     },
     {
@@ -283,11 +310,37 @@
       "enabled": true
     },
     {
-      "id": "placements",
-      "name": "Placements",
-      "icon": "placement",
-      "type": "webview",
-      "url": "http://saveetha.ac.in/index.php/placements/placed-list-2022",
+      "id": "campus_chat",
+      "name": "Ask / Chat",
+      "icon": "saveethalogo",
+      "type": "submenu",
+      "header_icon": "saveethalogo",
+      "enabled": true,
+      "items": [
+        {
+          "id": "chat_with_student",
+          "name": "Chat with Student",
+          "icon": "emp",
+          "type": "custom_tab",
+          "url": "https://saveetha.ac.in/chat-with-student/",
+          "enabled": true
+        },
+        {
+          "id": "niaa_chatbot",
+          "name": "Niaa Assistant",
+          "icon": "ai",
+          "type": "custom_tab",
+          "url": "https://saveetha.ac.in/",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "icon": "phone",
+      "type": "dial",
+      "phone": "+91 89399 02737",
       "enabled": true
     }
   ]

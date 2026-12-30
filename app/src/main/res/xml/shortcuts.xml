@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/slotbook"
+        android:shortcutId="attendance"
+        android:shortcutShortLabel="@string/shortcut_attendance">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.saveetha.p2p.AttendanceActivity"
+            android:targetPackage="com.saveetha.p2p" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/event"
+        android:shortcutId="timetable"
+        android:shortcutShortLabel="@string/shortcut_timetable">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.saveetha.p2p.TimetableActivity"
+            android:targetPackage="com.saveetha.p2p" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/portal"
+        android:shortcutId="cgpa"
+        android:shortcutShortLabel="@string/shortcut_cgpa">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.saveetha.p2p.manualcalculation"
+            android:targetPackage="com.saveetha.p2p" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/notes"
+        android:shortcutId="notes"
+        android:shortcutShortLabel="@string/shortcut_notes">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.saveetha.p2p.webviewnotes"
+            android:targetPackage="com.saveetha.p2p" />
+    </shortcut>
+</shortcuts>

@@ -18,8 +18,8 @@ android {
         applicationId = "com.saveetha.p2p"
         minSdk = 24
         targetSdk = 37
-        versionCode = 26
-        versionName = "11.0.1"
+        versionCode = 27
+        versionName = "12.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -47,6 +47,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
     }
 }
 
@@ -90,6 +94,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.activity:activity:1.13.1'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.browser:browser:1.10.0'
 
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.github.bumptech.glide:glide:5.0.10'

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Saveetha Engineering College App Config",
-  "description": "Configuration for app metadata, default WebView behavior, dashboard cards, and nested submenu links.",
+  "description": "Configuration for app metadata, remote config sync, default WebView behavior, dashboard cards, and nested submenu links.",
   "type": "object",
   "required": ["app", "cards"],
   "properties": {
@@ -13,6 +13,16 @@
       "minimum": 1,
       "default": 1,
       "description": "Config structure version. Increment only for breaking changes so older app builds ignore incompatible configs."
+    },
+    "config_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic integer used to decide whether a remote config is newer than the bundled config."
+    },
+    "remote_config_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTPS URL serving the latest app-config.json for over-the-air link updates."
     },
     "app": {
       "type": "object",
@@ -59,17 +69,17 @@
       "properties": {
         "swipe_refresh": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "description": "Allow pull-to-refresh inside the WebView."
         },
         "enable_cookies": {
           "type": "boolean",
-          "default": false,
-          "description": "Enable first- and third-party cookies."
+          "default": true,
+          "description": "Enable persistent first- and third-party cookies."
         },
         "enable_zoom": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "description": "Allow pinch-to-zoom controls."
         },
         "no_cache": {
@@ -113,7 +123,7 @@
         },
         "type": {
           "type": "string",
-          "enum": ["webview", "submenu", "activity", "dial", "external_url", "coming_soon"],
+          "enum": ["webview", "custom_tab", "submenu", "activity", "dial", "external_url", "coming_soon"],
           "description": "Action performed when tapping the card."
         },
         "enabled": {
@@ -124,7 +134,7 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "Target URL for webview or external_url cards."
+          "description": "Target URL for webview, custom_tab, or external_url cards."
         },
         "webview": {
           "$ref": "#/$defs/webviewOptions",
@@ -148,7 +158,16 @@
         },
         "target": {
           "type": "string",
-          "enum": ["cgpa_calculator", "notes", "coding_profiles"],
+          "enum": [
+            "cgpa_calculator",
+            "notes",
+            "coding_profiles",
+            "attendance",
+            "timetable",
+            "reminders",
+            "bus",
+            "hostel"
+          ],
           "description": "Built-in screen key for activity cards."
         },
         "phone": {
@@ -164,6 +183,12 @@
         {
           "if": {
             "properties": { "type": { "const": "webview" } }
+          },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "custom_tab" } }
           },
           "then": { "required": ["url"] }
         },

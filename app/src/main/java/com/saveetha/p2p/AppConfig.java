@@ -31,20 +31,33 @@ public final class AppConfig {
     public static final int MAX_REMOTE_CONFIG_BYTES = 1024 * 1024; // 1 MB
 
     private static final Set<String> VALID_CARD_TYPES = new HashSet<>(Arrays.asList(
-            "webview", "submenu", "activity", "dial", "external_url", "coming_soon"
+            "webview", "custom_tab", "submenu", "activity", "dial", "external_url", "coming_soon"
     ));
     private static final Set<String> VALID_ACTIVITY_TARGETS = new HashSet<>(Arrays.asList(
-            "cgpa_calculator", "notes", "coding_profiles"
+            "cgpa_calculator", "notes", "coding_profiles",
+            "attendance", "timetable", "reminders", "bus", "hostel"
     ));
 
     public final int schemaVersion;
+    public final int configVersion;
+    public final String remoteConfigUrl;
     public final String appName;
     public final String aboutUrl;
     public final String helpEmail;
     public final List<CardItem> cards;
 
-    private AppConfig(int schemaVersion, String appName, String aboutUrl, String helpEmail, List<CardItem> cards) {
+    private AppConfig(
+            int schemaVersion,
+            int configVersion,
+            String remoteConfigUrl,
+            String appName,
+            String aboutUrl,
+            String helpEmail,
+            List<CardItem> cards
+    ) {
         this.schemaVersion = schemaVersion;
+        this.configVersion = configVersion;
+        this.remoteConfigUrl = remoteConfigUrl;
         this.appName = appName;
         this.aboutUrl = aboutUrl;
         this.helpEmail = helpEmail;
@@ -52,7 +65,22 @@ public final class AppConfig {
     }
 
     public static AppConfig load(Context context) {
-        return AppConfigManager.loadActiveConfig(context);
+        AppConfig bundled = loadBundled(context);
+        AppConfig cached = RemoteConfigManager.loadCached(context);
+        if (cached != null && shouldUseCached(cached, bundled)) {
+            return cached;
+        }
+        return bundled;
+    }
+
+    static boolean shouldUseCached(AppConfig cached, AppConfig bundled) {
+        if (cached == null || cached.cards.isEmpty()) return false;
+        if (bundled == null || bundled.cards.isEmpty()) return true;
+        return cached.configVersion >= bundled.configVersion;
+    }
+
+    public static AppConfig loadBundled(Context context) {
+        return loadFromAssets(context);
     }
 
     public static AppConfig loadFromAssets(Context context) {
@@ -61,7 +89,7 @@ public final class AppConfig {
             return fromJson(json);
         } catch (IOException | JSONException e) {
             Log.e(TAG, "Failed to load " + CONFIG_FILE_NAME, e);
-            return new AppConfig(SUPPORTED_SCHEMA_VERSION, "", "", "", Collections.emptyList());
+            return new AppConfig(SUPPORTED_SCHEMA_VERSION, 0, "", "", "", "", Collections.emptyList());
         }
     }
 
@@ -169,6 +197,7 @@ public final class AppConfig {
             if (enabled) {
                 switch (type) {
                     case "webview":
+                    case "custom_tab":
                     case "external_url":
                         if (!isValidHttpUrl(obj.optString("url", "").trim())) {
                             throw new JSONException("Card '" + id + "' has invalid or missing URL");
@@ -222,6 +251,9 @@ public final class AppConfig {
     }
 
     private static AppConfig parseFromRoot(JSONObject root, int schemaVersion) {
+        int configVersion = root.optInt("config_version", 1);
+        String remoteConfigUrl = root.optString("remote_config_url", "").trim();
+
         JSONObject appObj = root.optJSONObject("app");
         String appName = appObj != null ? appObj.optString("name", "") : root.optString("app_name", "");
         String aboutUrl = appObj != null ? appObj.optString("about_url", "") : root.optString("about_url", "");
@@ -232,7 +264,7 @@ public final class AppConfig {
         WebViewOptions baseOptions = WebViewOptions.fromJson(defaultWebView, WebViewOptions.DEFAULT);
 
         List<CardItem> cards = parseCards(root.optJSONArray("cards"), baseOptions);
-        return new AppConfig(schemaVersion, appName, aboutUrl, helpEmail, cards);
+        return new AppConfig(schemaVersion, configVersion, remoteConfigUrl, appName, aboutUrl, helpEmail, cards);
     }
 
     public static List<CardItem> parseCards(JSONArray array, WebViewOptions defaults) {
@@ -248,9 +280,45 @@ public final class AppConfig {
         return result;
     }
 
+    public CardItem findCardById(String id) {
+        if (id == null || id.isEmpty()) return null;
+        return findCardRecursive(cards, id);
+    }
+
+    private static CardItem findCardRecursive(List<CardItem> list, String id) {
+        for (CardItem item : list) {
+            if (id.equals(item.id)) return item;
+            CardItem nested = findCardRecursive(item.items, id);
+            if (nested != null) return nested;
+        }
+        return null;
+    }
+
+    public List<CardItem> searchAll(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return cards;
+        }
+        String needle = query.trim().toLowerCase(Locale.ROOT);
+        List<CardItem> matches = new ArrayList<>();
+        collectMatches(cards, needle, matches);
+        return matches;
+    }
+
+    private static void collectMatches(List<CardItem> list, String needle, List<CardItem> out) {
+        for (CardItem item : list) {
+            if (item.name.toLowerCase(Locale.ROOT).contains(needle)
+                    || item.id.toLowerCase(Locale.ROOT).contains(needle)) {
+                out.add(item);
+            }
+            if (!item.items.isEmpty()) {
+                collectMatches(item.items, needle, out);
+            }
+        }
+    }
+
     public static final class WebViewOptions {
         public static final WebViewOptions DEFAULT = new WebViewOptions(
-                false, false, false, false, false, false, true
+                true, true, true, false, false, false, true
         );
 
         public final boolean swipeRefresh;
@@ -341,7 +409,6 @@ public final class AppConfig {
             this.headerIcon = obj.optString("header_icon", this.icon);
             this.lottieUrl = obj.optString("lottie_url", "");
 
-            // Support grouped "webview": { ... } overrides as well as legacy flat flags
             JSONObject nestedWebView = obj.optJSONObject("webview");
             WebViewOptions merged = nestedWebView != null
                     ? WebViewOptions.fromJson(nestedWebView, defaults)

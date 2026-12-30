@@ -25,6 +25,14 @@ public final class CardNavigator {
                 context.startActivity(webIntent);
                 break;
 
+            case "custom_tab":
+                if (card.url.isEmpty()) {
+                    Toast.makeText(context, "Missing URL for " + card.name, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                CustomTabsHelper.openUrl(context, card.url);
+                break;
+
             case "submenu":
                 Intent menuIntent = new Intent(context, SubMenuActivity.class);
                 menuIntent.putExtra(EXTRA_CARD_JSON, card.rawJson);
@@ -70,6 +78,21 @@ public final class CardNavigator {
                 break;
             case "coding_profiles":
                 destination = Coding.class;
+                break;
+            case "attendance":
+                destination = AttendanceActivity.class;
+                break;
+            case "timetable":
+                destination = TimetableActivity.class;
+                break;
+            case "reminders":
+                destination = RemindersActivity.class;
+                break;
+            case "bus":
+                destination = BusActivity.class;
+                break;
+            case "hostel":
+                destination = HostelActivity.class;
                 break;
             default:
                 Toast.makeText(context, "Unknown screen: " + target, Toast.LENGTH_SHORT).show();

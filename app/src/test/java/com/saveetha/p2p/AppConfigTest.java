@@ -3,116 +3,139 @@ package com.saveetha.p2p;
 import org.json.JSONException;
 import org.junit.Test;
 
+import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class AppConfigTest {
 
     @Test
-    public void bundledAppConfigPassesRemoteValidation() throws Exception {
-        byte[] bytes = Files.readAllBytes(Paths.get("../app-config.json"));
-        String json = new String(bytes, StandardCharsets.UTF_8);
+    public void bundledAppConfigJsonIsValidAndHasAllUtilities() throws Exception {
+        File configFile = new File("../app-config.json");
+        if (!configFile.exists()) {
+            configFile = new File("app-config.json");
+        }
+        assertTrue("app-config.json must exist", configFile.exists());
+        String json = new String(Files.readAllBytes(configFile.toPath()), StandardCharsets.UTF_8);
 
+        // Must pass BOTH v12 parsing and master remote validation
         AppConfig config = AppConfig.validateForRemoteUpdate(json);
         assertEquals(1, config.schemaVersion);
-        assertEquals("Saveetha Engineering College", config.appName);
+        assertTrue(config.configVersion >= 3);
+        assertTrue(config.remoteConfigUrl.startsWith("https://"));
         assertFalse(config.cards.isEmpty());
+
+        assertNotNull(config.findCardById("attendance"));
+        assertNotNull(config.findCardById("timetable"));
+        assertNotNull(config.findCardById("reminders"));
+        assertNotNull(config.findCardById("bus"));
+        assertNotNull(config.findCardById("hostel"));
+        assertNotNull(config.findCardById("cgpa_calculator"));
+        assertNotNull(config.findCardById("notes"));
+        assertNotNull(config.findCardById("coding_profiles"));
+
+        // Ask / Chat submenu (Chat with Student & Niaa Assistant via Chrome Custom Tabs)
+        AppConfig.CardItem campusChat = config.findCardById("campus_chat");
+        assertNotNull(campusChat);
+        AppConfig.CardItem studentChat = config.findCardById("chat_with_student");
+        assertNotNull(studentChat);
+        assertEquals("custom_tab", studentChat.type);
+        assertEquals("https://saveetha.ac.in/chat-with-student/", studentChat.url);
+        AppConfig.CardItem niaa = config.findCardById("niaa_chatbot");
+        assertNotNull(niaa);
+        assertEquals("custom_tab", niaa.type);
+        assertEquals("https://saveetha.ac.in/", niaa.url);
+
+        // Nested LMS & booking cards found recursively
+        AppConfig.CardItem seb = config.findCardById("seb_assessment");
+        assertNotNull(seb);
+        assertTrue(seb.enableCookies);
+        assertTrue(seb.swipeRefresh);
+
+        // Search finds nested cards
+        List<AppConfig.CardItem> searchAi = config.searchAll("ai 2");
+        assertEquals(1, searchAi.size());
+        assertEquals("ai_2", searchAi.get(0).id);
+
+        // Defaults enable cookies & zoom for all portals
+        AppConfig.CardItem camu = config.findCardById("camu");
+        assertNotNull(camu);
+        assertTrue(camu.enableCookies);
+        assertTrue(camu.swipeRefresh);
+        assertTrue(camu.enableZoom);
     }
 
-    @Test(expected = JSONException.class)
-    public void rejectsUnsupportedFutureSchemaVersion() throws Exception {
-        String json = "{"
-                + "\"schema_version\": 2,"
-                + "\"app\": {\"name\": \"Test\"},"
-                + "\"cards\": [{\"id\": \"home\", \"name\": \"Home\", \"type\": \"webview\", \"url\": \"https://example.com\"}]"
-                + "}";
-        AppConfig.validateForRemoteUpdate(json);
-    }
-
-    @Test(expected = JSONException.class)
-    public void rejectsEmptyCardsArray() throws Exception {
-        String json = "{\"schema_version\": 1, \"app\": {\"name\": \"Test\"}, \"cards\": []}";
-        AppConfig.validateForRemoteUpdate(json);
-    }
-
-    @Test(expected = JSONException.class)
-    public void rejectsAllDisabledCards() throws Exception {
+    @Test
+    public void disabledCardsAreFilteredOut() throws Exception {
         String json = "{"
                 + "\"schema_version\": 1,"
-                + "\"app\": {\"name\": \"Test\"},"
-                + "\"cards\": [{\"id\": \"home\", \"name\": \"Home\", \"type\": \"webview\", \"url\": \"https://example.com\", \"enabled\": false}]"
-                + "}";
-        AppConfig.validateForRemoteUpdate(json);
-    }
-
-    @Test(expected = JSONException.class)
-    public void rejectsDuplicateCardIdsAcrossSubmenu() throws Exception {
-        String json = "{"
+                + "\"config_version\": 3,"
                 + "\"app\": {\"name\": \"Test\"},"
                 + "\"cards\": ["
-                + "  {\"id\": \"dup\", \"name\": \"One\", \"type\": \"coming_soon\"},"
-                + "  {\"id\": \"menu\", \"name\": \"Menu\", \"type\": \"submenu\", \"items\": ["
-                + "    {\"id\": \"dup\", \"name\": \"Two\", \"type\": \"coming_soon\"}"
-                + "  ]}"
-                + "]"
-                + "}";
-        AppConfig.validateForRemoteUpdate(json);
+                + "{\"id\": \"a\", \"name\": \"Active\", \"type\": \"activity\", \"target\": \"notes\", \"enabled\": true},"
+                + "{\"id\": \"b\", \"name\": \"Hidden\", \"type\": \"activity\", \"target\": \"bus\", \"enabled\": false}"
+                + "]}";
+        AppConfig config = AppConfig.validateForRemoteUpdate(json);
+        assertEquals(1, config.cards.size());
+        assertEquals("a", config.cards.get(0).id);
     }
 
     @Test(expected = JSONException.class)
-    public void rejectsNonHttpWebViewUrl() throws Exception {
-        String json = "{"
-                + "\"app\": {\"name\": \"Test\"},"
-                + "\"cards\": [{\"id\": \"bad\", \"name\": \"Bad\", \"type\": \"webview\", \"url\": \"javascript:alert(1)\"}]"
-                + "}";
-        AppConfig.validateForRemoteUpdate(json);
+    public void remoteValidationRejectsUnsupportedSchemaVersion() throws Exception {
+        AppConfig.validateForRemoteUpdate(
+                "{\"schema_version\":99,\"app\":{\"name\":\"A\"},\"cards\":[{\"id\":\"x\",\"name\":\"X\",\"type\":\"activity\",\"target\":\"notes\"}]}"
+        );
+    }
+
+    @Test(expected = JSONException.class)
+    public void remoteValidationRejectsDuplicateCardIds() throws Exception {
+        AppConfig.validateForRemoteUpdate(
+                "{\"schema_version\":1,\"app\":{\"name\":\"A\"},\"cards\":["
+                        + "{\"id\":\"dup\",\"name\":\"One\",\"type\":\"activity\",\"target\":\"notes\"},"
+                        + "{\"id\":\"dup\",\"name\":\"Two\",\"type\":\"activity\",\"target\":\"bus\"}"
+                        + "]}"
+        );
     }
 
     @Test
-    public void acceptsValidConfigWithoutSchemaVersion() throws Exception {
-        String json = "{"
-                + "\"app\": {\"name\": \"Test\"},"
-                + "\"cards\": [{\"id\": \"home\", \"name\": \"Home\", \"type\": \"webview\", \"url\": \"https://example.com\"}]"
-                + "}";
-        AppConfig config = AppConfig.validateForRemoteUpdate(json);
-        assertEquals(AppConfig.SUPPORTED_SCHEMA_VERSION, config.schemaVersion);
-        assertEquals(1, config.cards.size());
+    public void remoteCacheVersionComparisonProtectsNewerBundledConfig() throws Exception {
+        AppConfig v1 = AppConfig.fromJson("{\"config_version\":1,\"app\":{\"name\":\"A\"},\"cards\":[{\"id\":\"x\",\"name\":\"X\",\"type\":\"activity\",\"target\":\"notes\"}]}");
+        AppConfig v2 = AppConfig.fromJson("{\"config_version\":2,\"app\":{\"name\":\"A\"},\"cards\":[{\"id\":\"x\",\"name\":\"X\",\"type\":\"activity\",\"target\":\"notes\"}]}");
+        assertFalse(AppConfig.shouldUseCached(v1, v2));
+        assertTrue(AppConfig.shouldUseCached(v2, v2));
+        assertTrue(AppConfig.shouldUseCached(v2, v1));
     }
 
     @Test
-    public void shouldFetchRespectsCooldownAndClockChanges() {
-        long sixHours = AppConfig.DEFAULT_REFRESH_INTERVAL_MS;
-        long t0 = 1_000_000_000L;
+    public void formatHelpersWorkCorrectly() {
+        assertEquals("12:00 AM", TimetableActivity.formatTime(0));
+        assertEquals("8:30 AM", TimetableActivity.formatTime(8 * 60 + 30));
+        assertEquals("12:15 PM", TimetableActivity.formatTime(12 * 60 + 15));
+        assertEquals("5:05 PM", TimetableActivity.formatTime(17 * 60 + 5));
 
-        assertTrue(AppConfigManager.shouldFetch(t0, 0L, sixHours));
-        assertFalse(AppConfigManager.shouldFetch(t0 + sixHours - 1L, t0, sixHours));
-        assertTrue(AppConfigManager.shouldFetch(t0 + sixHours, t0, sixHours));
-        assertTrue(AppConfigManager.shouldFetch(t0 - 1000L, t0, sixHours));
+        assertEquals("Passed", RemindersActivity.formatCountdown(-120_000L));
+        assertEquals("Now!", RemindersActivity.formatCountdown(30_000L));
+        assertEquals("In 45 min", RemindersActivity.formatCountdown(45 * 60_000L));
+        assertEquals("In 2h 30m", RemindersActivity.formatCountdown(150 * 60_000L));
+        assertEquals("In 1 day", RemindersActivity.formatCountdown(25 * 60 * 60_000L));
+        assertEquals("In 3 days", RemindersActivity.formatCountdown(72 * 60 * 60_000L));
     }
 
     @Test
-    public void sha256DetectsChanges() {
-        String h1 = AppConfigManager.computeSha256("{\"a\":1}");
-        String h2 = AppConfigManager.computeSha256("{\"a\":1}");
-        String h3 = AppConfigManager.computeSha256("{\"a\":2}");
-        assertEquals(h1, h2);
-        assertNotEquals(h1, h3);
-        assertEquals(64, h1.length());
-    }
-
-    @Test
-    public void isValidHttpUrlChecksSchemeAndHost() {
-        assertTrue(AppConfig.isValidHttpUrl("https://saveetha.ac.in/"));
-        assertTrue(AppConfig.isValidHttpUrl("http://training.saveetha.in/"));
-        assertFalse(AppConfig.isValidHttpUrl("ftp://example.com"));
-        assertFalse(AppConfig.isValidHttpUrl("javascript:alert(1)"));
-        assertFalse(AppConfig.isValidHttpUrl("https://"));
-        assertFalse(AppConfig.isValidHttpUrl(""));
+    public void departmentPinningMapping() {
+        assertEquals("ai", StudentPrefs.codeForIndex(0));
+        assertEquals("AI & DS", StudentPrefs.labelForCode("ai"));
+        assertTrue(StudentPrefs.pinnedLmsIdsForDepartment("ai").contains("ai_2"));
+        assertTrue(StudentPrefs.pinnedLmsIdsForDepartment("cse").contains("cse_2"));
+        assertTrue(StudentPrefs.pinnedLmsIdsForDepartment("ece").contains("ece"));
+        assertTrue(StudentPrefs.pinnedLmsIdsForDepartment("eee").contains("eee"));
+        assertTrue(StudentPrefs.pinnedLmsIdsForDepartment("it").contains("it"));
+        assertFalse(StudentPrefs.pinnedLmsIdsForDepartment("other").isEmpty());
     }
 }

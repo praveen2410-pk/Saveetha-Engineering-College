@@ -4,7 +4,7 @@
 [![Play Store Downloads](https://playbadges.pavi2410.com/badge/downloads?id=com.saveetha.p2p&pretty)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 [![Play Store Version](https://playbadges.pavi2410.com/badge/version?id=com.saveetha.p2p)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 
- [Saveetha Engineering College Play store](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
+[Saveetha Engineering College Play store](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 
 ---
 
