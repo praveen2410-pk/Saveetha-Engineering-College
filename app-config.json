@@ -1,5 +1,6 @@
 {
   "$schema": "./app-config.schema.json",
+  "schema_version": 1,
   "config_version": 3,
   "remote_config_url": "https://raw.githubusercontent.com/praveen2410-pk/Saveetha-Engineering-College/master/app-config.json",
   "app": {

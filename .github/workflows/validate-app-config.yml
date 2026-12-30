@@ -1,0 +1,110 @@
+name: Validate app-config.json
+
+on:
+  pull_request:
+    paths:
+      - "app-config.json"
+      - "app-config.schema.json"
+      - ".github/workflows/validate-app-config.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "app-config.json"
+      - "app-config.schema.json"
+      - ".github/workflows/validate-app-config.yml"
+
+jobs:
+  validate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install jsonschema
+        run: pip install --quiet "jsonschema[format]>=4.21,<5"
+
+      - name: Validate JSON syntax, schema, and card rules
+        run: |
+          python3 - <<'EOF'
+          import json
+          import sys
+          from urllib.parse import urlparse
+          from jsonschema import Draft202012Validator, FormatChecker
+
+          with open("app-config.schema.json", "r", encoding="utf-8") as f:
+              schema = json.load(f)
+
+          with open("app-config.json", "r", encoding="utf-8") as f:
+              config = json.load(f)
+
+          Draft202012Validator.check_schema(schema)
+          validator = Draft202012Validator(schema, format_checker=FormatChecker())
+          schema_errors = sorted(validator.iter_errors(config), key=lambda e: list(e.path))
+          if schema_errors:
+              print("Schema validation failed:")
+              for err in schema_errors:
+                  path = ".".join(str(p) for p in err.path) or "<root>"
+                  print(f"  - {path}: {err.message}")
+              sys.exit(1)
+
+          errors = []
+          seen_ids = set()
+
+          def is_http_url(value):
+              parsed = urlparse(value)
+              return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+          def check_cards(cards, path_prefix="cards"):
+              for idx, card in enumerate(cards):
+                  label = f"{path_prefix}[{idx}]"
+                  card_id = card.get("id", "").strip()
+                  name = card.get("name", "").strip()
+                  if not card_id:
+                      errors.append(f"{label}: 'id' must not be blank")
+                  elif card_id in seen_ids:
+                      errors.append(f"{label}: duplicate card id '{card_id}'")
+                  else:
+                      seen_ids.add(card_id)
+
+                  if not name:
+                      errors.append(f"{label} ({card_id}): 'name' must not be blank")
+
+                  lottie_url = card.get("lottie_url")
+                  if lottie_url and not is_http_url(lottie_url):
+                      errors.append(f"{label} ({card_id}): 'lottie_url' must be http:// or https://")
+
+                  card_type = card.get("type")
+                  enabled = card.get("enabled", True)
+                  if enabled and card_type in ("webview", "external_url"):
+                      url = card.get("url", "").strip()
+                      if not is_http_url(url):
+                          errors.append(f"{label} ({card_id}): 'url' must be http:// or https://")
+
+                  if enabled and card_type == "dial" and not card.get("phone", "").strip():
+                      errors.append(f"{label} ({card_id}): 'phone' must not be blank")
+
+                  if card_type == "submenu":
+                      items = card.get("items")
+                      if isinstance(items, list):
+                          check_cards(items, f"{label}.items")
+
+          check_cards(config.get("cards", []))
+
+          enabled_top_level = [c for c in config.get("cards", []) if c.get("enabled", True)]
+          if not enabled_top_level:
+              errors.append("cards: at least one top-level card must be enabled")
+
+          if errors:
+              print("Config rule validation failed:")
+              for err in errors:
+                  print(f"  - {err}")
+              sys.exit(1)
+
+          print(f"app-config.json is valid (schema_version={config.get('schema_version', 1)}, unique_cards={len(seen_ids)}).")
+          EOF

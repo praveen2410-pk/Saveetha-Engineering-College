@@ -1,5 +1,6 @@
 package com.saveetha.p2p;
 
+import org.json.JSONException;
 import org.junit.Test;
 
 import java.io.File;
@@ -7,7 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 public class AppConfigTest {
 
@@ -20,8 +24,10 @@ public class AppConfigTest {
         assertTrue("app-config.json must exist", configFile.exists());
         String json = new String(Files.readAllBytes(configFile.toPath()), StandardCharsets.UTF_8);
 
-        AppConfig config = AppConfig.fromJson(json);
-        assertTrue(config.configVersion >= 2);
+        // Must pass BOTH v12 parsing and master remote validation
+        AppConfig config = AppConfig.validateForRemoteUpdate(json);
+        assertEquals(1, config.schemaVersion);
+        assertTrue(config.configVersion >= 3);
         assertTrue(config.remoteConfigUrl.startsWith("https://"));
         assertFalse(config.cards.isEmpty());
 
@@ -68,15 +74,33 @@ public class AppConfigTest {
     @Test
     public void disabledCardsAreFilteredOut() throws Exception {
         String json = "{"
+                + "\"schema_version\": 1,"
                 + "\"config_version\": 3,"
                 + "\"app\": {\"name\": \"Test\"},"
                 + "\"cards\": ["
                 + "{\"id\": \"a\", \"name\": \"Active\", \"type\": \"activity\", \"target\": \"notes\", \"enabled\": true},"
                 + "{\"id\": \"b\", \"name\": \"Hidden\", \"type\": \"activity\", \"target\": \"bus\", \"enabled\": false}"
                 + "]}";
-        AppConfig config = AppConfig.fromJson(json);
+        AppConfig config = AppConfig.validateForRemoteUpdate(json);
         assertEquals(1, config.cards.size());
         assertEquals("a", config.cards.get(0).id);
+    }
+
+    @Test(expected = JSONException.class)
+    public void remoteValidationRejectsUnsupportedSchemaVersion() throws Exception {
+        AppConfig.validateForRemoteUpdate(
+                "{\"schema_version\":99,\"app\":{\"name\":\"A\"},\"cards\":[{\"id\":\"x\",\"name\":\"X\",\"type\":\"activity\",\"target\":\"notes\"}]}"
+        );
+    }
+
+    @Test(expected = JSONException.class)
+    public void remoteValidationRejectsDuplicateCardIds() throws Exception {
+        AppConfig.validateForRemoteUpdate(
+                "{\"schema_version\":1,\"app\":{\"name\":\"A\"},\"cards\":["
+                        + "{\"id\":\"dup\",\"name\":\"One\",\"type\":\"activity\",\"target\":\"notes\"},"
+                        + "{\"id\":\"dup\",\"name\":\"Two\",\"type\":\"activity\",\"target\":\"bus\"}"
+                        + "]}"
+        );
     }
 
     @Test

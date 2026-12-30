@@ -29,7 +29,8 @@ import java.util.Locale;
 public class dash extends AppCompatActivity {
 
     private AppConfig appConfig;
-    private RecyclerView recyclerView;
+    private TextView toolbarTitle;
+    private CardGridAdapter cardAdapter;
     private EditText searchEdit;
     private TextView deptPillText;
     private TextView statNextClassValue;
@@ -55,12 +56,12 @@ public class dash extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         }
 
-        TextView toolbarTitle = findViewById(R.id.toolbarTitle);
+        toolbarTitle = findViewById(R.id.toolbarTitle);
         if (!appConfig.appName.isEmpty()) {
             toolbarTitle.setText(appConfig.appName);
         }
 
-        recyclerView = findViewById(R.id.dashboardRecyclerView);
+        RecyclerView recyclerView = findViewById(R.id.dashboardRecyclerView);
         searchEdit = findViewById(R.id.dashboardSearchEdit);
         deptPillText = findViewById(R.id.deptPillText);
         statNextClassValue = findViewById(R.id.statNextClassValue);
@@ -73,7 +74,8 @@ public class dash extends AppCompatActivity {
         InsetsHelper.applyTopBarAndContentInsets(toolbar, findViewById(R.id.contentContainer), false);
 
         recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
-        renderCards("");
+        cardAdapter = new CardGridAdapter(appConfig.cards, card -> CardNavigator.open(this, card));
+        recyclerView.setAdapter(cardAdapter);
 
         searchEdit.addTextChangedListener(new TextWatcher() {
             @Override
@@ -106,6 +108,9 @@ public class dash extends AppCompatActivity {
         RemoteConfigManager.fetchIfNeeded(this, appConfig, false, (updated, message, config) -> {
             if (updated && config != null) {
                 appConfig = config;
+                if (!appConfig.appName.isEmpty()) {
+                    toolbarTitle.setText(appConfig.appName);
+                }
                 renderCards(searchEdit.getText().toString());
                 refreshPinnedLms();
             }
@@ -124,7 +129,7 @@ public class dash extends AppCompatActivity {
 
     private void renderCards(String query) {
         List<AppConfig.CardItem> displayed = appConfig.searchAll(query);
-        recyclerView.setAdapter(new CardGridAdapter(displayed, card -> CardNavigator.open(this, card)));
+        cardAdapter.updateItems(displayed);
     }
 
     private void refreshTodaySummary() {
@@ -262,6 +267,9 @@ public class dash extends AppCompatActivity {
             RemoteConfigManager.fetchIfNeeded(this, appConfig, true, (updated, message, config) -> {
                 if (updated && config != null) {
                     appConfig = config;
+                    if (!appConfig.appName.isEmpty()) {
+                        toolbarTitle.setText(appConfig.appName);
+                    }
                     renderCards(searchEdit.getText().toString());
                     refreshPinnedLms();
                 }

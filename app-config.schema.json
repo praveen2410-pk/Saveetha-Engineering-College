@@ -8,6 +8,12 @@
     "$schema": {
       "type": "string"
     },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Config structure version. Increment only for breaking changes so older app builds ignore incompatible configs."
+    },
     "config_version": {
       "type": "integer",
       "minimum": 1,

@@ -11,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CardGridAdapter extends RecyclerView.Adapter<CardGridAdapter.CardViewHolder> {
@@ -23,8 +24,15 @@ public class CardGridAdapter extends RecyclerView.Adapter<CardGridAdapter.CardVi
     private final OnCardClickListener listener;
 
     public CardGridAdapter(List<AppConfig.CardItem> items, OnCardClickListener listener) {
-        this.items = items;
+        this.items = new ArrayList<>(items);
         this.listener = listener;
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    public void updateItems(List<AppConfig.CardItem> newItems) {
+        this.items.clear();
+        this.items.addAll(newItems);
+        notifyDataSetChanged();
     }
 
     @NonNull
