@@ -50,6 +50,7 @@ public class SubMenuActivity extends AppCompatActivity {
         } else {
             if (hasLottie) {
                 lottie.setVisibility(View.VISIBLE);
+                lottie.setFailureListener(result -> lottie.setVisibility(View.GONE));
                 lottie.setAnimationFromUrl(card.lottieUrl);
                 lottie.playAnimation();
             }

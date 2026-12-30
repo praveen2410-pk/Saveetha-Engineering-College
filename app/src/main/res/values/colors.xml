@@ -9,8 +9,20 @@
 
     <color name="surface_bg">#F5F7FA</color>
     <color name="card_bg">#FFFFFF</color>
+    <color name="divider_color">#E5E7EB</color>
+    <color name="chip_bg">#EBF5FF</color>
+    <color name="chip_text">#0D47A1</color>
     <color name="text_primary">#1F2937</color>
     <color name="text_secondary">#6B7280</color>
     <color name="intro_title_color">#000000</color>
     <color name="orange">#FFA500</color>
+
+    <color name="status_safe">#15803D</color>
+    <color name="status_safe_bg">#DCFCE7</color>
+    <color name="status_warn">#B45309</color>
+    <color name="status_warn_bg">#FEF3C7</color>
+    <color name="status_danger">#B91C1C</color>
+    <color name="status_danger_bg">#FEE2E2</color>
+    <color name="accent_soft_bg">#E0F2FE</color>
+    <color name="accent_dark">#0369A1</color>
 </resources>

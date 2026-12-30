@@ -13,6 +13,8 @@
         android:background="@color/gradient_end_color"
         android:elevation="4dp"
         android:minHeight="?attr/actionBarSize"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
         app:titleTextColor="@android:color/white" />
 
     <LinearLayout

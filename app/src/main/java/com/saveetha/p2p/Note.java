@@ -2,28 +2,44 @@ package com.saveetha.p2p;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class Note {
     private long id;
     private String heading;
     private String details;
-    private String date; // Store date as a String
+    private String date;
+    private String subject;
+    private boolean pinned;
+    private long updatedAtMillis;
 
-    // Constructor with parameters including the date
     public Note(long id, String heading, String details, Date date) {
-        this.id = id;
-        this.heading = heading;
-        this.details = details;
-        this.date = formatDate(date); // Format the Date object to String
+        this(id, heading, details, date, "General", false, date != null ? date.getTime() : 0L);
     }
 
-    // Method to format Date to String (yyyy-MM-dd format)
+    public Note(
+            long id,
+            String heading,
+            String details,
+            Date date,
+            String subject,
+            boolean pinned,
+            long updatedAtMillis
+    ) {
+        this.id = id;
+        this.heading = heading != null ? heading : "";
+        this.details = details != null ? details : "";
+        this.date = formatDate(date != null ? date : new Date(updatedAtMillis));
+        this.subject = (subject != null && !subject.trim().isEmpty()) ? subject.trim() : "General";
+        this.pinned = pinned;
+        this.updatedAtMillis = updatedAtMillis;
+    }
+
     private String formatDate(Date date) {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         return sdf.format(date);
     }
 
-    // Getter and setter for date
     public String getDate() {
         return date;
     }
@@ -32,7 +48,6 @@ public class Note {
         this.date = date;
     }
 
-    // Getter and setter for other fields
     public long getId() {
         return id;
     }
@@ -57,4 +72,27 @@ public class Note {
         this.details = details;
     }
 
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = (subject != null && !subject.trim().isEmpty()) ? subject.trim() : "General";
+    }
+
+    public boolean isPinned() {
+        return pinned;
+    }
+
+    public void setPinned(boolean pinned) {
+        this.pinned = pinned;
+    }
+
+    public long getUpdatedAtMillis() {
+        return updatedAtMillis;
+    }
+
+    public void setUpdatedAtMillis(long updatedAtMillis) {
+        this.updatedAtMillis = updatedAtMillis;
+    }
 }

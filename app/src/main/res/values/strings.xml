@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Saveetha Engineering College</string>
-    <string name="app_version">Version 11.0.1</string>
+    <string name="app_version">Version 12.0.0</string>
     <string name="version_format">Version %1$s</string>
     <string name="subject">Subject</string>
+    <string name="shortcut_attendance">Attendance</string>
+    <string name="shortcut_timetable">Timetable</string>
+    <string name="shortcut_cgpa">CGPA Calculator</string>
+    <string name="shortcut_notes">Notes</string>
+    <string name="widget_description">Shows your next class and upcoming exam or slot reminder.</string>
+    <string name="reminder_channel_name">Exam &amp; Slot Reminders</string>
+    <string name="reminder_channel_desc">Local alerts for exam dates, assignment deadlines, and slot bookings.</string>
 </resources>

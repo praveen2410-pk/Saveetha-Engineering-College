@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_refresh"
+        android:title="Refresh"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_browser"
+        android:title="Open in Chrome / Browser"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_remind_link"
+        android:title="Set Reminder for This Page"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_link"
+        android:title="Copy Link"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share_link"
+        android:title="Share Link"
+        app:showAsAction="never" />
+
+</menu>

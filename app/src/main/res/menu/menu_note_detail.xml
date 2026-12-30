@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_study_review"
+        android:title="Study Review"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_toggle_pin"
+        android:title="Pin Note"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_insert_checklist"
+        android:title="Insert Checklist Item"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_note"
+        android:title="Copy Note"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share_note"
+        android:title="Share Note"
+        app:showAsAction="never" />
+
+</menu>

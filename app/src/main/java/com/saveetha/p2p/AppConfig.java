@@ -20,12 +20,23 @@ public final class AppConfig {
     private static final String TAG = "AppConfig";
     public static final String CONFIG_FILE_NAME = "app-config.json";
 
+    public final int configVersion;
+    public final String remoteConfigUrl;
     public final String appName;
     public final String aboutUrl;
     public final String helpEmail;
     public final List<CardItem> cards;
 
-    private AppConfig(String appName, String aboutUrl, String helpEmail, List<CardItem> cards) {
+    private AppConfig(
+            int configVersion,
+            String remoteConfigUrl,
+            String appName,
+            String aboutUrl,
+            String helpEmail,
+            List<CardItem> cards
+    ) {
+        this.configVersion = configVersion;
+        this.remoteConfigUrl = remoteConfigUrl;
         this.appName = appName;
         this.aboutUrl = aboutUrl;
         this.helpEmail = helpEmail;
@@ -33,6 +44,21 @@ public final class AppConfig {
     }
 
     public static AppConfig load(Context context) {
+        AppConfig bundled = loadBundled(context);
+        AppConfig cached = RemoteConfigManager.loadCached(context);
+        if (cached != null && shouldUseCached(cached, bundled)) {
+            return cached;
+        }
+        return bundled;
+    }
+
+    static boolean shouldUseCached(AppConfig cached, AppConfig bundled) {
+        if (cached == null || cached.cards.isEmpty()) return false;
+        if (bundled == null || bundled.cards.isEmpty()) return true;
+        return cached.configVersion >= bundled.configVersion;
+    }
+
+    public static AppConfig loadBundled(Context context) {
         try (InputStream is = context.getAssets().open(CONFIG_FILE_NAME);
              BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
@@ -43,12 +69,15 @@ public final class AppConfig {
             return fromJson(sb.toString());
         } catch (IOException | JSONException e) {
             Log.e(TAG, "Failed to load " + CONFIG_FILE_NAME, e);
-            return new AppConfig("", "", "", Collections.emptyList());
+            return new AppConfig(0, "", "", "", "", Collections.emptyList());
         }
     }
 
     public static AppConfig fromJson(String json) throws JSONException {
         JSONObject root = new JSONObject(json);
+
+        int configVersion = root.optInt("config_version", 1);
+        String remoteConfigUrl = root.optString("remote_config_url", "").trim();
 
         JSONObject appObj = root.optJSONObject("app");
         String appName = appObj != null ? appObj.optString("name", "") : root.optString("app_name", "");
@@ -60,7 +89,7 @@ public final class AppConfig {
         WebViewOptions baseOptions = WebViewOptions.fromJson(defaultWebView, WebViewOptions.DEFAULT);
 
         List<CardItem> cards = parseCards(root.optJSONArray("cards"), baseOptions);
-        return new AppConfig(appName, aboutUrl, helpEmail, cards);
+        return new AppConfig(configVersion, remoteConfigUrl, appName, aboutUrl, helpEmail, cards);
     }
 
     public static List<CardItem> parseCards(JSONArray array, WebViewOptions defaults) {
@@ -76,9 +105,45 @@ public final class AppConfig {
         return result;
     }
 
+    public CardItem findCardById(String id) {
+        if (id == null || id.isEmpty()) return null;
+        return findCardRecursive(cards, id);
+    }
+
+    private static CardItem findCardRecursive(List<CardItem> list, String id) {
+        for (CardItem item : list) {
+            if (id.equals(item.id)) return item;
+            CardItem nested = findCardRecursive(item.items, id);
+            if (nested != null) return nested;
+        }
+        return null;
+    }
+
+    public List<CardItem> searchAll(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return cards;
+        }
+        String needle = query.trim().toLowerCase(java.util.Locale.ROOT);
+        List<CardItem> matches = new ArrayList<>();
+        collectMatches(cards, needle, matches);
+        return matches;
+    }
+
+    private static void collectMatches(List<CardItem> list, String needle, List<CardItem> out) {
+        for (CardItem item : list) {
+            if (item.name.toLowerCase(java.util.Locale.ROOT).contains(needle)
+                    || item.id.toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                out.add(item);
+            }
+            if (!item.items.isEmpty()) {
+                collectMatches(item.items, needle, out);
+            }
+        }
+    }
+
     public static final class WebViewOptions {
         public static final WebViewOptions DEFAULT = new WebViewOptions(
-                false, false, false, false, false, false, true
+                true, true, true, false, false, false, true
         );
 
         public final boolean swipeRefresh;
@@ -169,7 +234,6 @@ public final class AppConfig {
             this.headerIcon = obj.optString("header_icon", this.icon);
             this.lottieUrl = obj.optString("lottie_url", "");
 
-            // Support grouped "webview": { ... } overrides as well as legacy flat flags
             JSONObject nestedWebView = obj.optJSONObject("webview");
             WebViewOptions merged = nestedWebView != null
                     ? WebViewOptions.fromJson(nestedWebView, defaults)

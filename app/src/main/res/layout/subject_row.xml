@@ -1,32 +1,51 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="8dp">
+    android:paddingVertical="4dp">
 
-    <TextView
-        android:id="@+id/subjectTitle"
+    <EditText
+        android:id="@+id/subjectNameEdit"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/subject"
-        android:textSize="16sp"
-        android:layout_weight="1"
-        android:minHeight="48dp" />
+        android:layout_weight="1.5"
+        android:autofillHints=""
+        android:hint="Subject"
+        android:imeOptions="actionNext"
+        android:inputType="textCapWords"
+        android:maxLines="1"
+        android:minHeight="48dp"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
 
     <Spinner
         android:id="@+id/gradeSpinner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_weight="0.9"
         android:entries="@array/grade_array"
-        android:layout_weight="1"
-        android:minHeight="48dp"/>
+        android:minHeight="48dp" />
 
     <Spinner
         android:id="@+id/creditSpinner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_weight="0.8"
         android:entries="@array/credit_array"
-        android:layout_weight="1"
-        android:minHeight="48dp"/>
+        android:minHeight="48dp" />
+
+    <ImageButton
+        android:id="@+id/removeRowButton"
+        android:layout_width="40dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Remove subject"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="@color/text_secondary" />
+
 </LinearLayout>
