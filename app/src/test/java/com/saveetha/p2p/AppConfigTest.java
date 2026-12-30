@@ -34,6 +34,18 @@ public class AppConfigTest {
         assertNotNull(config.findCardById("notes"));
         assertNotNull(config.findCardById("coding_profiles"));
 
+        // Ask / Chat submenu (Chat with Student & Niaa Assistant via Chrome Custom Tabs)
+        AppConfig.CardItem campusChat = config.findCardById("campus_chat");
+        assertNotNull(campusChat);
+        AppConfig.CardItem studentChat = config.findCardById("chat_with_student");
+        assertNotNull(studentChat);
+        assertEquals("custom_tab", studentChat.type);
+        assertEquals("https://saveetha.ac.in/chat-with-student/", studentChat.url);
+        AppConfig.CardItem niaa = config.findCardById("niaa_chatbot");
+        assertNotNull(niaa);
+        assertEquals("custom_tab", niaa.type);
+        assertEquals("https://saveetha.ac.in/", niaa.url);
+
         // Nested LMS & booking cards found recursively
         AppConfig.CardItem seb = config.findCardById("seb_assessment");
         assertNotNull(seb);

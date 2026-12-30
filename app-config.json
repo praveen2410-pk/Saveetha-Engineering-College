@@ -1,6 +1,6 @@
 {
   "$schema": "./app-config.schema.json",
-  "config_version": 2,
+  "config_version": 3,
   "remote_config_url": "https://raw.githubusercontent.com/praveen2410-pk/Saveetha-Engineering-College/master/app-config.json",
   "app": {
     "name": "Saveetha Engineering College",
@@ -307,6 +307,32 @@
       "type": "webview",
       "url": "https://www.youtube.com/@saveethaengineeringcollege1624",
       "enabled": true
+    },
+    {
+      "id": "campus_chat",
+      "name": "Ask / Chat",
+      "icon": "saveethalogo",
+      "type": "submenu",
+      "header_icon": "saveethalogo",
+      "enabled": true,
+      "items": [
+        {
+          "id": "chat_with_student",
+          "name": "Chat with Student",
+          "icon": "emp",
+          "type": "custom_tab",
+          "url": "https://saveetha.ac.in/chat-with-student/",
+          "enabled": true
+        },
+        {
+          "id": "niaa_chatbot",
+          "name": "Niaa Assistant",
+          "icon": "ai",
+          "type": "custom_tab",
+          "url": "https://saveetha.ac.in/",
+          "enabled": true
+        }
+      ]
     },
     {
       "id": "phone",
