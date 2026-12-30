@@ -18,7 +18,7 @@ android {
         applicationId = "com.saveetha.p2p"
         minSdk = 24
         targetSdk = 37
-        versionCode = 27
+        versionCode = 28
         versionName = "12.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
