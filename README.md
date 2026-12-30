@@ -1,31 +1,37 @@
 # Saveetha Engineering College
 
-**Play Store:** https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en
-
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download%20App-34A853?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 [![Play Store Downloads](https://playbadges.pavi2410.com/badge/downloads?id=com.saveetha.p2p&pretty)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 [![Play Store Version](https://playbadges.pavi2410.com/badge/version?id=com.saveetha.p2p)](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
+
+**Play Store:** [https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en](https://play.google.com/store/apps/details?id=com.saveetha.p2p&hl=en)
 
 ---
 
 ## About
 
-I built and published this app on the Google Play Store about 2 years ago before graduating from college.
+The idea for the Saveetha Engineering College app was founded in **2021**. The basic version was proposed, built, and published on the Google Play Store by final-year student **[Praveen](https://www.linkedin.com/in/praveen-kumar-77827b212/)**, who continued to maintain the app, add web pages, and release major features after graduating. **[Prakash](https://www.linkedin.com/in/prakashm1/)** handled bug fixes, resolved issues, and released stable support updates.
 
-Now that I have passed out, I am opening this repo to everyone. Students, alumni, or anyone interested can help keep the links updated and add useful features.
+In **2027**, we decided to release the app's source code publicly as a **non-profit, open-source project** to add more features and welcome new contributors. Students and developers with ideas are welcome to join, contribute, and keep the project useful and active for the student community.
 
 ---
 
-## Update URLs or Add a Card (No Coding Needed)
+## How Can You Contribute and Support?
 
-All college links and dashboard cards live in one file: **[`app-config.json`](app-config.json)**.
+### Update Dashboard WebView URLs
 
-1. Click **[`app-config.json`](app-config.json)** and edit it right on GitHub.
-2. Update a link or add a card (see the simple example below).
+The app uses direct college and website links in the dashboard, configured in **[`app-config.json`](app-config.json)**.
+
+1. Click **[`app-config.json`](app-config.json)** and edit it directly on GitHub.
+2. Update an existing link or add a card (see the simple example below).
 3. Open a **Pull Request** to `master`.
-4. Once merged, the app picks up the change **automatically** — no new APK release needed!
+4. Once merged into `master` by a maintainer, the app picks up the change **automatically** and the update goes **LIVE**.
 
-*(Leave `app-config.schema.json` alone — GitHub uses it to check your edit for typos.)*
+### Privacy & Credits
+
+- **100% local execution** — the app does not store any student information.
+- **No backend servers** — all data is loaded directly from official college websites.
+- **Images & Assets** — all college images and assets are owned by Saveetha Engineering College (Copyright © 2025 Saveetha Engineering College).
 
 ### Simple Example: Add a Card
 
@@ -35,48 +41,27 @@ All college links and dashboard cards live in one file: **[`app-config.json`](ap
   "name": "Library",
   "icon": "saveethalogo",
   "type": "webview",
-  "url": "https://saveetha.ac.in/",
+  "url": "[https://saveetha.ac.in/](https://saveetha.ac.in/)",
   "enabled": true
 }
+
 ```
 
-- Set `"enabled": false` to hide a card without deleting it.
-- Common `type` values: `"webview"` (opens inside app), `"external_url"` (opens in browser), `"dial"` (phone number), `"submenu"` (group of cards), `"coming_soon"`.
-- New cards can reuse any existing icon name from `app/src/main/res/drawable/` (falls back to `saveethalogo` if missing).
+* Set `"enabled": false` to hide a card without deleting it.
+* Common `type` values: `"webview"` (opens inside the app), `"external_url"` (opens in a browser), `"dial"` (phone number), `"submenu"` (group of cards), `"coming_soon"`.
+* New cards can reuse any existing icon name from `app/src/main/res/drawable/` (falls back to `saveethalogo` if missing).
 
 ---
 
-## Change App Code (Submit a PR)
+## Want to Fix a Bug or Build a New Feature in the App?
 
-Want to fix a bug or build a new feature?
-
-1. Fork this repo and make a branch from `master`.
-2. Make your changes and test in Android Studio (or `./gradlew assembleDebug`).
+1. **Fork** this repo and create a branch from `master`.
+2. Make your changes and test them in **Android Studio**.
 3. Open a **Pull Request** against `master`.
 4. Once reviewed and merged, GitHub automatically builds a new signed APK and AAB under **[Releases](https://github.com/praveen2410-pk/Saveetha-Engineering-College/releases)**.
-
-Please don't commit `local.properties`, `.jks`/`.keystore` files, or passwords.
-
----
-
-## What's in the App
-
-- **College Portals** — Saveetha Home, LMS / Moodle, MyCamu, Events, Exam Slot Booking, Placements, SIMATS Foods, YouTube, and Phone (all managed via `app-config.json`).
-- **CGPA / GPA Calculator** — quick semester GPA and overall CGPA tool.
-- **Notes** — save, edit, and delete notes offline on your phone.
-- **Coding Profiles** — look up GitHub and LeetCode profiles.
+5. Selected app features and updates will also be released on the Google Play Store.
 
 ---
-
-<details>
-<summary><b>Maintainer Notes (Releases & Play Store)</b></summary>
-
-- **Automatic GitHub Releases:** Every code merge to `master` runs unit tests, builds signed `.apk` + `.aab` files, and publishes them to Releases (config/README-only commits are skipped).
-- **Version bumps:** Update `versionCode` and `versionName` in [`app/build.gradle`](app/build.gradle) before a new version. Same `versionName` replaces the existing release APK/AAB instead of creating duplicates.
-- **Play Store deploy:** Run **Actions → Deploy to Google Play → Run workflow** to push the latest `.aab` to `internal`, `alpha`, `beta`, or `production`.
-- **Required GitHub Secrets:** `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, and `PLAY_STORE_SERVICE_ACCOUNT_JSON`.
-
-</details>
 
 ## Contact
 
