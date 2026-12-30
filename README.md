@@ -53,7 +53,7 @@ The app uses direct college and website links in the dashboard, configured in **
 
 ---
 
-## Want to Fix a Bug or Build a New Feature in the App?
+## Build a New Feature in the App?
 
 1. **Fork** this repo and create a branch from `master`.
 2. Make your changes and test them in **Android Studio**.
