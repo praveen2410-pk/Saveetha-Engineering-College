@@ -41,7 +41,7 @@ The app uses direct college and website links in the dashboard, configured in **
   "name": "Library",
   "icon": "saveethalogo",
   "type": "webview",
-  "url": "[https://saveetha.ac.in/](https://saveetha.ac.in/)",
+  "url": "https://saveetha.ac.in/",
   "enabled": true
 }
 
